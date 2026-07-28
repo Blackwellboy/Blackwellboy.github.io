@@ -23,12 +23,13 @@
 <link rel="canonical" href="https://blackwellboy.github.io/">
 <style>
 /* ------------------------------------------------------------------
-   Blackwellboy. Single dark world by commitment: the masthead is a
-   monochrome plate and a light ground would orphan it.
+   GENERATED FILE. Edit index.template.html, not index.html.
+   Numbers describing the registry are substituted at build time by
+   build.py from a checked-out registry tree.
 
-   Contrast ratios below are MEASURED against --ground, not estimated.
-   If you change a colour, recompute and update the comment. Nothing a
-   reader parses as a sentence sits below 12:1.
+   Contrast ratios below are MEASURED against --ground. If you change a
+   colour, recompute and update the comment. Nothing a reader parses as
+   a sentence sits below 12:1.
    ------------------------------------------------------------------ */
 :root {
   --ground:      #07080b;
@@ -41,10 +42,9 @@
   --rule:        #1b1f24;
   --rule-lit:    #2b3038;
 
-  /* Neon sampled from the wordmark in the masthead, not invented: pure
-     white core, halo measurably cool (blue above red at every radius),
-     falling off fast to r=20 then trailing to about r=50. Static, never
-     animated: a flickering sign would undercut the point of the page. */
+  /* Neon sampled from the wordmark in the masthead: pure white core,
+     halo measurably cool at every radius, falling off fast to r=20 then
+     trailing to about r=50. Static, never animated. */
   --neon:
     0 0 2px  rgba(255, 255, 255, .95),
     0 0 9px  rgba(226, 236, 255, .42),
@@ -97,242 +97,152 @@ a:focus-visible {
   text-decoration: none;
 }
 
-/* --- persistent nav ------------------------------------------------ */
+/* --- nav ------------------------------------------------------------ */
 .nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  position: sticky; top: 0; z-index: 10;
   background: rgba(7, 8, 11, .94);
   border-bottom: 1px solid var(--rule);
   backdrop-filter: saturate(140%) blur(8px);
 }
 .nav-in {
-  max-width: var(--shell);
-  margin: 0 auto;
-  padding: 0 var(--pad);
+  max-width: var(--shell); margin: 0 auto; padding: 0 var(--pad);
   height: var(--navh);
-  display: flex;
-  align-items: center;
-  gap: var(--s5);
-  overflow-x: auto;
-  scrollbar-width: none;
+  display: flex; align-items: center; gap: var(--s5);
+  overflow-x: auto; scrollbar-width: none;
 }
 .nav-in::-webkit-scrollbar { display: none; }
 .nav a {
-  font-family: var(--mono);
-  font-size: .875rem;
-  letter-spacing: .04em;
+  font-family: var(--mono); font-size: .875rem; letter-spacing: .04em;
   color: #d3d9de;              /* 14.07:1 */
-  text-decoration: none;
-  white-space: nowrap;
-  /* 44px minimum tap target: the nav is the one thing every mobile
-     visitor touches, and .35rem gave a 36px box. */
-  display: flex;
-  align-items: center;
-  min-height: 44px;
+  text-decoration: none; white-space: nowrap;
+  display: flex; align-items: center; min-height: 44px;
   border-bottom: 2px solid transparent;
 }
 .nav a:hover { color: var(--sodium); border-bottom-color: var(--sodium-deep); }
-.nav .brand {
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: .1em;
-  margin-right: auto;
-}
+.nav .brand { font-weight: 600; color: var(--ink); letter-spacing: .1em; margin-right: auto; }
 .nav .ext { color: var(--muted); }
 
-/* --- masthead ------------------------------------------------------ */
+/* --- masthead ------------------------------------------------------- */
 .plate {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: var(--shell);
-  margin: 0 auto;
+  display: block; width: 100%; height: auto;
+  max-width: var(--shell); margin: 0 auto;
+  aspect-ratio: 1774 / 887;   /* reserves space, no layout shift */
 }
 
-main {
-  max-width: var(--shell);
-  margin: 0 auto;
-  padding: 0 var(--pad) var(--s8);
-}
+main { max-width: var(--shell); margin: 0 auto; padding: 0 var(--pad) var(--s8); }
 main > section { margin-top: var(--s8); }
 
 .hero { margin-top: var(--s5); }
 h1 {
-  margin: 0;
-  font-weight: 400;
+  margin: 0; font-weight: 400;
   font-size: clamp(1.5rem, 1.13rem + 1.6vw, 1.9rem);
-  line-height: 1.24;
-  letter-spacing: -.011em;
-  color: var(--ink);
-  text-wrap: balance;
+  line-height: 1.24; letter-spacing: -.011em;
+  color: var(--ink); text-wrap: balance;
 }
-.lede {
-  margin: var(--s4) 0 0;
-  font-size: 1.0625rem;
-  color: var(--body);
-  max-width: 60ch;
-}
+.lede { margin: var(--s4) 0 0; font-size: 1.0625rem; color: var(--body); max-width: 60ch; }
 
-/* scannable facts, not a sentence */
 .stats {
   margin-top: var(--s6);
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--rule);
-  border: 1px solid var(--rule);
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule);
 }
 .stat { background: var(--ground); padding: var(--s4); }
 .stat b {
-  display: block;
-  font-family: var(--mono);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--sodium);
-  font-variant-numeric: tabular-nums;
+  display: block; font-family: var(--mono);
+  font-size: 1.5rem; font-weight: 500; line-height: 1.1;
+  color: var(--sodium); font-variant-numeric: tabular-nums;
 }
 .stat span {
-  display: block;
-  margin-top: var(--s2);
-  font-family: var(--mono);
-  font-size: .8125rem;
-  line-height: 1.45;
-  color: var(--muted);
+  display: block; margin-top: var(--s2);
+  font-family: var(--mono); font-size: .8125rem; line-height: 1.45; color: var(--muted);
 }
-
 .counted-at {
   margin-top: var(--s3);
-  font-family: var(--mono);
-  font-size: .8125rem;
-  line-height: 1.6;
-  color: var(--muted);
-  max-width: none;
+  font-family: var(--mono); font-size: .8125rem; line-height: 1.6;
+  color: var(--muted); max-width: none;
 }
-.counted-at code {
-  font-family: var(--mono);
-  font-size: .95em;
-  color: var(--body);
-  white-space: nowrap;
-}
+.counted-at code { font-family: var(--mono); font-size: .95em; color: var(--body); white-space: nowrap; }
 
-/* --- section headings ---------------------------------------------- */
+/* --- section headings ----------------------------------------------- */
 section > h2 {
-  margin: 0 0 var(--s5);
-  padding-bottom: .9rem;
+  margin: 0 0 var(--s5); padding-bottom: .9rem;
   border-bottom: 1px solid var(--rule-lit);
   font-family: var(--mono);
   /* floor kept above the 1.1875rem card titles so tiers never collapse */
   font-size: clamp(1.375rem, 1.15rem + .95vw, 1.5625rem);
-  font-weight: 500;
-  line-height: 1.25;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: #fff;
-  text-shadow: var(--neon);
+  font-weight: 500; line-height: 1.25;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: #fff; text-shadow: var(--neon);
 }
 .sub {
   margin: calc(var(--s5) * -1 + var(--s1)) 0 var(--s5);
-  font-size: 1.0625rem;
-  color: var(--body);
-  max-width: 64ch;
+  font-size: 1.0625rem; color: var(--body); max-width: 64ch;
 }
 
 p { margin: 0; max-width: 66ch; }
 p + p { margin-top: var(--s4); }
-
-/* tier 2: card titles. one rule for every list so they cannot drift. */
-.card h3, .cap h3 {
-  margin: 0 0 var(--s3);
-  font-family: var(--mono);
-  font-size: 1.1875rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -.005em;
-  color: var(--ink);
+h3.sh {
+  margin: var(--s6) 0 var(--s3);
+  font-family: var(--mono); font-size: 1.1875rem; font-weight: 500;
+  line-height: 1.3; color: var(--ink);
 }
 
-/* --- cards --------------------------------------------------------- */
+.card h3, .cap h3 {
+  margin: 0 0 var(--s3);
+  font-family: var(--mono); font-size: 1.1875rem; font-weight: 500;
+  line-height: 1.3; letter-spacing: -.005em; color: var(--ink);
+}
+
 .cards { display: grid; gap: var(--s4); }
 .card {
-  background: var(--raise);
-  border: 1px solid var(--rule);
-  border-left: 2px solid var(--sodium-deep);
-  padding: var(--s5);
+  background: var(--raise); border: 1px solid var(--rule);
+  border-left: 2px solid var(--sodium-deep); padding: var(--s5);
 }
 /* :not(.cond) so this can never out-specify the conditions rule below.
    Without it, .card p (0,1,1) beats .cond (0,1,0) and the conditions
-   silently render at body size. That has now happened twice. */
+   silently render at body size. That has happened twice. */
 .card p:not(.cond) { font-size: 1.0625rem; }
 
 .m {
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: .94em;
-  font-variant-numeric: tabular-nums;
-  color: var(--sodium);
-  white-space: nowrap;
+  font-family: var(--mono); font-weight: 500; font-size: .94em;
+  font-variant-numeric: tabular-nums; color: var(--sodium); white-space: nowrap;
 }
 
-/* claim, then conditions. the page's one repeated device. */
 .cond {
-  margin-top: var(--s4);
-  padding-top: var(--s3);
+  margin-top: var(--s4); padding-top: var(--s3);
   border-top: 1px solid var(--rule-lit);
-  font-family: var(--mono);
-  font-size: .875rem;
-  line-height: 1.6;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--mono); font-size: .875rem; line-height: 1.6;
+  color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .cond b {
-  display: block;
-  font-weight: 500;
-  color: #e8ebee;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  font-size: .78rem;
-  margin-bottom: var(--s1);
+  display: block; font-weight: 500; color: #e8ebee;
+  letter-spacing: .06em; text-transform: uppercase;
+  font-size: .78rem; margin-bottom: var(--s1);
 }
 
-/* --- capability list ----------------------------------------------- */
 .caps { display: grid; gap: var(--s5); }
 .cap p { font-size: 1.0625rem; }
-.proof {
-  margin-top: var(--s2);
-  font-family: var(--mono);
-  font-size: .8125rem;
-  color: var(--muted);
-}
+.proof { margin-top: var(--s2); font-family: var(--mono); font-size: .8125rem; color: var(--muted); }
 
-/* --- plain lists ---------------------------------------------------- */
 .plain { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s4); }
 .plain > li { padding-left: var(--s4); border-left: 2px solid var(--rule-lit); max-width: 66ch; }
 .plain > li > b { color: var(--ink); font-weight: 600; }
 
-/* --- links ---------------------------------------------------------- */
 .links { display: grid; grid-template-columns: 1fr; }
 .links a {
-  padding: var(--s3) 0;
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: .9375rem;
-  text-decoration: none;
-  color: var(--body);
+  padding: var(--s3) 0; border-bottom: 1px solid var(--rule);
+  font-family: var(--mono); font-size: .9375rem;
+  text-decoration: none; color: var(--body); min-height: 44px;
+  display: flex; align-items: center;
 }
 .links a:hover { color: var(--sodium); }
-.links .host { color: var(--muted); }
+.links .host { color: var(--muted); margin-left: .4em; }
 
 footer {
-  max-width: var(--shell);
-  margin: 0 auto;
+  max-width: var(--shell); margin: 0 auto;
   padding: var(--s6) var(--pad) var(--s8);
   border-top: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: .8125rem;
-  line-height: 1.65;
-  color: var(--muted);
+  font-family: var(--mono); font-size: .8125rem; line-height: 1.65; color: var(--muted);
 }
 footer p { max-width: 64ch; }
 footer p + p { margin-top: var(--s3); }
@@ -354,16 +264,21 @@ footer p + p { margin-top: var(--s3); }
 <nav class="nav" aria-label="Primary">
   <div class="nav-in">
     <a href="#top" class="brand">BLACKWELLBOY</a>
-    <a href="#work">Work</a>
-    <a href="#tools">Tools</a>
     <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#corrections">Corrections</a>
+    <a href="#tools">Tools</a>
+    <a href="#available">Available for</a>
     <a href="#contact">Contact</a>
     <a href="https://github.com/Blackwellboy" class="ext">GitHub</a>
     <a href="https://x.com/Blackwellboy" class="ext">X</a>
   </div>
 </nav>
 
-<img id="top" class="plate" src="blackwellboy.jpg" alt="Blackwellboy" width="1774" height="887" fetchpriority="high" decoding="async">
+<img id="top" class="plate" src="blackwellboy-1400.jpg"
+     srcset="blackwellboy-600.jpg 600w, blackwellboy-900.jpg 900w, blackwellboy-1400.jpg 1400w"
+     sizes="(min-width: 44em) 44rem, 100vw"
+     alt="Blackwellboy" width="1774" height="887" fetchpriority="high" decoding="async">
 
 <main>
 
@@ -371,30 +286,28 @@ footer p + p { margin-top: var(--s3); }
     <h1>Independent testing and deployment engineering for local AI models.</h1>
     <p class="lede">I measure what serving stacks actually do, publish the answer with its conditions and its raw data, and publish the results that went against me as loudly as the ones that did not.</p>
 
-    <!-- Counts describe another repository, which moves. Each carries the
-         tip it was counted at, so the claim is a dated measurement rather
-         than a perishable one: "97 at 6808c48" stays true after the tree
-         grows. Same convention as every study card on this page. -->
-    <div class="stats" data-counted-at="6808c48">
-      <div class="stat">
-        <b data-check="minefield-entries">97</b>
-        <span>serving traps in the registry</span>
-      </div>
-      <div class="stat">
-        <b data-check="minefield-categories">9</b>
-        <span>failure categories</span>
-      </div>
-      <div class="stat">
-        <b data-check="minefield-contributors">9</b>
-        <span>outside contributors credited</span>
-      </div>
-      <div class="stat">
-        <b>4</b>
-        <span>serving stacks measured first-hand</span>
-      </div>
+    <div class="stats">
+      <div class="stat"><b>97</b><span>serving traps documented</span></div>
+      <div class="stat"><b>9</b><span>failure categories</span></div>
+      <div class="stat"><b>9</b><span>outside contributors credited</span></div>
+      <div class="stat"><b>4</b><span>serving stacks measured first-hand</span></div>
     </div>
-    <p class="counted-at">Registry figures counted at <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/249ad34c4172d8e4da317ea0caf696a6c4c0f34e">249ad34</a>. It grows most weeks, so the number is stated with the commit it was true at rather than as a standing fact. <code>find traps -mindepth 2 -name '*.md' | wc -l</code> reproduces it.</p>
+    <p class="counted-at">Every figure in that block is generated from the registry tree at build time, not typed in. Read at <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/6808c488ee5fd2c14414dabd1b207b50c4e8a207"><code>6808c48</code></a>, 2026-07-28. <code>find traps -mindepth 2 -name '*.md' | wc -l</code> reproduces the first one.</p>
   </div>
+
+  <section id="about">
+    <h2>About</h2>
+
+    <p>I work in data centres on B200 and B300 class deployments: cabling and installation, commissioning and testing, then maintenance. Fibre splicing and fibre engineering. Racking the hardware, running and terminating the fibre, bringing it up and keeping it up, at scale.</p>
+
+    <p>The fleet here is the same work at a size I own outright, which is why the raw data goes up with the conclusions instead of being described second-hand.</p>
+
+    <h3 class="sh">The fleet</h3>
+    <p>Deliberately heterogeneous: DGX Sparks, RTX 5090s and 3090s, and Apple silicon. The mix is the instrument rather than the inventory. A trap that reproduces on one architecture and not another is only visible if you have both, and published findings here turn on exactly that. The name of the field a model streams its reasoning into turned out to be a property of the serving stack rather than of the model, which took four stacks disagreeing to establish. One entry in the registry is a negative: a cache-isolation flag that behaves as documented on one build and does not on two others, recorded with the same care as a positive, because the conditions are the finding.</p>
+
+    <h3 class="sh">Stacks measured first-hand</h3>
+    <p>llama.cpp, MLX, Ollama and vLLM. Build and quant formats across those lanes include NVFP4, FP8, GGUF at several quantisation levels, and EXL3-tail builds. Model families include Laguna S 2.1, Qwen 3.5 and 3.6, DeepSeek V4, Gemma, MiniMax and a Mistral-family GGUF. Stacks I have not measured are marked as such in the registry rather than inferred.</p>
+  </section>
 
   <section id="work">
     <h2>Selected work</h2>
@@ -443,16 +356,18 @@ footer p + p { margin-top: var(--s3); }
 
   <section id="corrections">
     <h2>What I got wrong</h2>
-    <p class="sub">This is the part worth reading. A result you cannot check is worth nothing, and the fastest way to show the checking is real is to show it catching me.</p>
+    <p class="sub">A result you cannot check is worth nothing, and the fastest way to show the checking is real is to show it catching me. This section is not an apology, it is the evidence that the rest of the page is load-bearing.</p>
 
     <ul class="plain">
-      <li><b>I refuted my own depth finding.</b> The gate study reported median thinking tokens of 3,536 on a bare prompt against 282 under the heaviest agent prompt, and I read that as prompt dose shortening reasoning. A dedicated 200-turn grid running all five arms interleaved inside one session found depth among fired turns statistically flat, all pairwise p at or above 0.13, with the arm carrying tool schemas holding the highest median. The medians were real measurements; the causal reading was a cross-run artefact. What actually moves depth is task composition and truncation at the tool-call boundary. Retracted in place, with dates, in <a href="https://github.com/Blackwellboy/laguna-s21-lab/tree/main/c7-depth-collapse">c7-depth-collapse</a>.</li>
+      <li><b>I retracted my own headline finding within days of publishing it.</b> The gate study reported median thinking tokens of 3,536 on a bare prompt against 282 under the heaviest agent prompt, and I read that as prompt dose shortening reasoning. A dedicated 200-turn grid running all five arms interleaved inside one session found depth among fired turns statistically flat, all pairwise p at or above 0.13, with the arm carrying tool schemas holding the highest median. The medians were real measurements; the causal reading was a cross-run artefact. What actually moves depth is task composition and truncation at the tool-call boundary. Retracted in place, with dates, in <a href="https://github.com/Blackwellboy/laguna-s21-lab/tree/main/c7-depth-collapse">c7-depth-collapse</a>.</li>
 
       <li><b>I published a refutation of a hypothesis I expected to confirm.</b> The identity-prefix study above was run to verify a community finding, and it came out against it. It shipped with the losing cells intact.</li>
 
-      <li><b>I narrowed my own strongest-sounding claim after somebody else's larger sample.</b> "The binary thinking gate is Laguna's own behaviour" is now scoped to the builds I measured, because apollo-mg ran the same model on a different quant and runtime at n=492 and saw no gate closure. His number bounds mine, and it is on the page above, inside the card it constrains.</li>
+      <li><b>I narrowed my own strongest-sounding claim after somebody else's larger sample.</b> "The binary thinking gate is Laguna's own behaviour" is now scoped to the builds I measured, because apollo-mg ran the same model on a different quant and runtime at n=492 and saw no gate closure. His number bounds mine, and it sits inside the card it constrains rather than in a footnote.</li>
 
-      <li><b>Losing cells, blocked items and not-testable items are published.</b> All 20 sweep cells including the 19 that lost, and a <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/mining">mining area</a> recording candidates that were refuted here or could not be tested, with the reason.</li>
+      <li><b>Losing cells, blocked items and not-testable items are published.</b> All 20 sweep cells including the 19 that lost, and a <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/mining">mining area</a> holding 12 write-ups of candidates that did not reproduce, could not be tested, or are specification only. Several carry confirm and refute criteria written down before the run, so the result cannot be reinterpreted afterwards.</li>
+
+      <li><b>Corrections are posted upstream too, including to my own work.</b> When a reader found that I had stated a reasoning field name as a property of the model when it is a property of the serving stack, the correction went into the lab repo, the registry entry and the upstream thread, dated, with the counterexamples named.</li>
     </ul>
   </section>
 
@@ -463,12 +378,22 @@ footer p + p { margin-top: var(--s3); }
     <div class="cards">
       <div class="card">
         <h3><a href="https://github.com/Blackwellboy/model-serving-minefield">model-serving-minefield</a></h3>
-        <p>A registry of serving and config bugs that produce confidently wrong measurements: chat templates, tool parsers, reasoning fields, quantization kernel paths, expert routing, container toolchains, eval harnesses. Each entry leads with the symptom you would actually observe, then the mechanism, the check that catches it, and the fix. Entries are marked reproduced-here, reported-by-others, or under test, and a per-model index maps families to the traps seen on them.</p>
+        <p>A registry of serving and config bugs that produce confidently wrong measurements. <span class="m">97</span> entries across <span class="m">9</span> categories: evaluation, memory, quantization, reasoning, routing, runtime, template, tools, versioning. Each entry leads with the symptom you would actually observe, then the mechanism, the check that catches it, and the fix, and each is marked reproduced-here, reported-by-others, or under test.</p>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/CORE.md">The Core 12</a></h3>
+        <p>Reading 97 entries is nobody's plan for the evening. The Core tier is the 12 chosen on evidence of what has actually cost people time: the symptom looks like a property of the model, the check is cheap, and it has already bitten more than one person or more than one stack. Everything else is marked Extended, which means specific rather than lesser.</p>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/playbooks">Playbooks and stack pages</a></h3>
+        <p>5 ordered checklists for the job you actually arrived with, rather than the symptom you can name: publishing an A/B, thinking dying on turn two, porting a harness to a new server, long context looking broken, reading a soak. Every step names the entry it guards against and the check to run. Alongside them, <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/stacks">4 stack pages</a> covering llama.cpp, MLX, Ollama and vLLM, each listing the entries that bite hardest there and the three checks to run first.</p>
       </div>
 
       <div class="card">
         <h3><a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/doctor">minefield-doctor</a></h3>
-        <p>One stdlib-only Python file. Point it at your OpenAI-compatible endpoint and it checks that endpoint against the registry. Read-only, no install, no dependencies. Anything it could not check on your stack is reported as not checked, with the reason, rather than guessed.</p>
+        <p>One stdlib-only Python file. Point it at your OpenAI-compatible endpoint and it runs <span class="m">18</span> read-only checks in under a minute. Its own README is blunt about the limits: read it as a thinking-stack preflight rather than a doctor, because those checks cluster on reasoning fields, templates, thinking control, tool parsing and ceilings, and say nothing about quantisation kernel paths, container toolchains, memory, MoE routing, harness confounds or long context. A clean run is not a clean bill of health, and anything it could not check is reported as not checked, with the reason.</p>
       </div>
 
       <div class="card">
@@ -477,8 +402,8 @@ footer p + p { margin-top: var(--s3); }
       </div>
 
       <div class="card">
-        <h3><a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/integrity">integrity layer</a></h3>
-        <p>The registry checks itself. A claim ledger records every retracted or corrected finding together with the distinctive phrasings to search for, and a propagation checker fails the build when any surface still carries a superseded claim without its correction attached. Every check is exercised by a mutation test that reintroduces the exact failure it was built for, and the whole set runs in CI on each push.</p>
+        <h3><a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/integrity">The integrity layer</a></h3>
+        <p>The registry checks itself, and this page is one of the surfaces it checks. A claim ledger records every retracted or corrected finding together with the distinctive phrasings to search for, and a propagation checker fails the build when any surface still carries a superseded claim without its correction attached. Every check is exercised by a mutation test that reintroduces the exact failure it was built for, and the whole set runs in CI on every push.</p>
       </div>
 
       <div class="card">
@@ -490,34 +415,17 @@ footer p + p { margin-top: var(--s3); }
 
   <section id="uptake">
     <h2>Independent uptake</h2>
-    <p class="sub">Things other people did with this work. Stated narrowly, because every one of them is checkable.</p>
+    <p class="sub">Things other people did with this work. Stated narrowly, because every one is checkable.</p>
 
     <ul class="plain">
       <li><b>The operators guide was cited as a conformance reference by a project on a stack I have never touched.</b> In <a href="https://github.com/youssofal/MTPLX/pull/195">youssofal/MTPLX PR 195</a>, the lab is named as the operator guide the checkpoint is documented against, and the guide's own tool-format check did not pass on that MLX stack until a parser dialect bug was fixed. I was not mentioned and made no approach. Credit to davidtai, who also found a scoping error in my own work and reported it.</li>
 
-      <li><b>Outside contributors now supply entries directly.</b> Nine are credited in the <a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/HALL_OF_FAME.md">hall of fame</a> for findings or targets they supplied themselves, including a thirteen-entry contribution measured on the contributor's own hardware. A further fifteen people are credited separately as the original reporters of findings mined from public trackers, marked as reported rather than reproduced here, because taking someone's public work without naming them is how a registry like this loses the people it depends on.</li>
+      <li><b>Outside contributors supply entries directly.</b> 9 are credited in the <a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/HALL_OF_FAME.md">hall of fame</a> for findings or targets they supplied themselves, including a thirteen-entry contribution measured on the contributor's own hardware and a serving target supplied specifically to give the registry a fourth stack. A further 15 people are credited separately as the original reporters of findings mined from public trackers, marked as reported rather than reproduced here.</li>
 
       <li><b>Two pull requests merged upstream, and findings cross-cited both ways.</b> The 12-hour soak is carried in <a href="https://github.com/TheTom/offlabel">TheTom's offlabel</a> guide as external validation, and the thinking-gate grid is the basis of its rebuilt firing-gate section, replacing an earlier composite drawn from three different stacks.</li>
 
       <li><b>An external contributor's finding confirmed first-hand on different hardware.</b> The multi-turn reasoning-stripping mechanism was independently reported on llama.cpp and reproduced here on a different quant and runtime, which is what separated model behaviour from stack behaviour.</li>
     </ul>
-  </section>
-
-  <section id="about">
-    <h2>About</h2>
-
-    <p>I run an independent test fleet at home and use it to answer questions about local model serving that need more hardware and more patience than most people can spare. The output is public: measured findings, their conditions, their raw data, and a registry of the failure modes that produce confidently wrong numbers.</p>
-
-    <p>The bias of the work is toward measurement rather than opinion. Most of what looks like a model problem turns out to live in the serving path, and most of what looks like a clean benchmark turns out to have an uncontrolled variable in it, so the method is to hold things fixed, interleave the arms inside one run, and publish whatever comes out.</p>
-
-    <!-- Professional background block intentionally omitted pending
-         first-hand confirmation. Nothing unverified is stated here. -->
-
-    <h3 style="font-family:var(--mono);font-size:1.1875rem;font-weight:500;color:var(--ink);margin:var(--s6) 0 var(--s3)">The fleet</h3>
-    <p>DGX Spark GB10 nodes running as two-way tensor-parallel pairs, an NVIDIA consumer workstation, and Apple silicon. The point of the mix is coverage: the same question asked on vLLM, llama.cpp, mlx_lm and Ollama usually gets more than one answer, and the difference is normally the finding.</p>
-
-    <h3 style="font-family:var(--mono);font-size:1.1875rem;font-weight:500;color:var(--ink);margin:var(--s6) 0 var(--s3)">Stacks measured first-hand</h3>
-    <p class="cond" style="border-top:0;padding-top:0;margin-top:0">Four, measured first-hand: vLLM, llama.cpp, mlx_lm on Apple silicon, and Ollama. Build and quant formats across those lanes include NVFP4, FP8, GGUF at several quantisation levels, and EXL3-tail builds. Models served and measured include Laguna S 2.1, Qwen 3.5 and 3.6, DeepSeek V4, Gemma, MiniMax and a Mistral-family GGUF. Stacks I have not measured are marked as such in the registry rather than inferred.</p>
   </section>
 
   <section id="available">
@@ -538,9 +446,9 @@ footer p + p { margin-top: var(--s3); }
       </div>
 
       <div class="cap">
-        <h3>Quantization and kernel-path verification</h3>
-        <p>Confirming that the quant you think you are running is the kernel path you are actually getting, and what it costs in accuracy and speed.</p>
-        <p class="proof">Shown by the <a href="#work">20-cell tuning sweep</a> and the quantization and runtime categories in the <a href="#tools">registry</a>.</p>
+        <h3>Quantization verification</h3>
+        <p>Taking a third-party quant and establishing whether it holds: that it builds and serves, what it costs in memory, and whether quality survives against the build you were already running.</p>
+        <p class="proof">Shown by the <a href="https://github.com/Blackwellboy/laguna-s21-lab/tree/main/quant-floor">quant-floor study</a>, which put a two-tier 3.25bpw expert quant against the NVFP4 build on the same harness. The kernel-path half of this is registry entry <a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/traps/quantization/10-quant-label-is-not-the-kernel-path.md">10, the quant label is not the kernel path</a>.</p>
       </div>
 
       <div class="cap">
@@ -550,24 +458,22 @@ footer p + p { margin-top: var(--s3); }
       </div>
 
       <div class="cap">
-        <h3>Multi-node and tensor-parallel deployment</h3>
-        <p>Bringing up and verifying paired-node serving, including the fabric and topology work underneath it.</p>
-        <p class="proof">Shown by the container and runtime entries in the <a href="#tools">registry</a>. The published studies are single-node, so treat the multi-node claim as the weakest-evidenced item here.</p>
-      </div>
-
-      <div class="cap">
         <h3>Eval-harness and measurement auditing</h3>
-        <p>Auditing a benchmark before you trust it: arm-level handicaps, scorer normalisation, contamination screens, and harnesses that quietly score a correct answer as wrong. This is the one most people do not know they need.</p>
-        <p class="proof">Shown by the evaluation category of the <a href="#tools">registry</a>, its largest, and by the <a href="#work">HumanEval+ replication</a>, where the original confound was a sampling difference between arms.</p>
+        <p>Auditing a benchmark before you trust it: arm-level handicaps, scorer normalisation, contamination screens, and harnesses that quietly score a correct answer as wrong.</p>
+        <p class="proof">Shown by the evaluation category of the <a href="#tools">registry</a> and by the <a href="#work">HumanEval+ replication</a>, where the original confound was a sampling difference between arms.</p>
       </div>
     </div>
+
+    <h3 class="sh">What a first pass looks like</h3>
+    <p>Run <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/doctor">minefield-doctor</a> against your endpoint with <code>--report</code> and send me the output, along with the number that looks wrong and how you measured it. That output is a paste-ready block naming what passed, what failed and what could not be checked, so the first useful artifact exists before either of us has spent an hour on it.</p>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p>Direct message on X is the fastest route. Say what stack you are on and which number looks wrong.</p>
+    <p>Email or a direct message on X, whichever suits. Either way, say what stack you are on and which number looks wrong: that one line makes the first reply useful instead of a round of questions. If the finding is something the registry should carry, an <a href="https://github.com/Blackwellboy/model-serving-minefield/issues/new/choose">issue on the registry</a> is the public path, and contributions are credited by default.</p>
 
     <div class="links" style="margin-top:var(--s5)">
+      <a href="mailto:info@unsaltedbutter.ai">Email <span class="host">info@unsaltedbutter.ai</span></a>
       <a href="https://x.com/Blackwellboy">X <span class="host">@Blackwellboy</span></a>
       <a href="https://github.com/Blackwellboy">GitHub <span class="host">@Blackwellboy</span></a>
       <a href="https://github.com/Blackwellboy/model-serving-minefield">model-serving-minefield</a>
@@ -580,9 +486,9 @@ footer p + p { margin-top: var(--s3); }
 </main>
 
 <footer>
-  <p>Every figure in the study cards is re-derived from raw data published in the linked directory, with one stated exception: the soak's per-turn log was withdrawn on 2026-07-28 for sanitizer reasons, so its firing count rests on the soak report rather than on published raw. That exception is named on the card rather than left for you to find.</p>
+  <p>The counts on this page are generated from the registry tree at build time, so they cannot go stale without the build going stale with them. The study figures are not generated: each is a measurement from one run at one revision, and each carries its conditions instead.</p>
+  <p>Every study figure is re-derived from raw data published in the linked directory, with one stated exception: the soak's per-turn log was withdrawn on 2026-07-28 for sanitizer reasons, so its firing count rests on the soak report. That exception is named on the card rather than left to be found.</p>
   <p>If a number here does not check out, open an issue on either repo and it gets fixed in place, with a date.</p>
-  <p>Last updated 2026-07-28.</p>
 </footer>
 
 </body>
