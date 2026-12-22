@@ -137,6 +137,7 @@ h1 {
   gap: 1px; background: var(--rule); border: 1px solid var(--rule);
 }
 .stat { background: var(--ground); padding: var(--s4); }
+.stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .stat b {
   display: block; font-family: var(--mono);
   font-size: 1.5rem; font-weight: 500; line-height: 1.1;
@@ -379,7 +380,8 @@ footer p + p { margin-top: var(--s3); }
 @media (min-width: 44em) {
   body { font-size: 1.1875rem; }
   main { padding-bottom: var(--s9); }
-  .stats { grid-template-columns: repeat(4, 1fr); }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stat:last-child:nth-child(odd) { grid-column: auto; }
   .links { grid-template-columns: 1fr 1fr; column-gap: var(--s6); }
   .receipt { grid-template-columns: 1fr 1fr; }
   .compact-grid, .failure-grid, .tile-grid { grid-template-columns: 1fr 1fr; }
