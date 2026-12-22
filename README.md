@@ -1,7 +1,7 @@
 # blackwellboy.github.io
 
 Public site for the Blackwellboy identity, served by GitHub Pages from `main`.
-No framework and no client JavaScript.
+No framework. The only client JavaScript is `rig.js`, which draws the scroll-driven GPU build on the home page from pre-rendered frames in `rig/`. The Blender source is in `tools/gpu-scene/`.
 
 Live: https://blackwellboy.github.io/
 
