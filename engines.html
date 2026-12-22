@@ -45,16 +45,30 @@
 <main>
   <header class="page-head">
     <p class="eyebrow">Blackwellboy / Engines</p>
-    <h1>The software between the model and the GPU is where I spend my time.</h1>
-    <p class="lede">I run other people's inference engines hard, find what is slow or wrong, and send the fix back with a measurement. As of 22 December 2026, 52 of my pull requests are merged across seven outside projects.</p>
+    <h1>I design and build the software between the model and the GPU.</h1>
+    <p class="lede">I work out where an inference engine loses time, design something better, build it and prove it with a measurement. As of 22 December 2026, 52 of my pull requests are merged across seven outside projects.</p>
   </header>
 
   <nav class="section-jump" aria-label="Engine sections">
+    <a href="#design">What I design</a>
     <a href="#upstream">Merged work</a>
-    <a href="#kinds">What I change</a>
+    <a href="#kinds">Measured gains</a>
     <a href="#builds">Public builds</a>
     <a href="#credit">Credit</a>
   </nav>
+
+  <section id="design">
+    <h2>What I design and build</h2>
+    <ul class="plain">
+      <li><b>GPU kernels.</b> Rewriting the hot paths so the chip spends less time waiting on memory.</li>
+      <li><b>Speculative decoding.</b> Drafting rules, guessing for several users at once, and matched drafters for my own model packs.</li>
+      <li><b>Splitting over machines.</b> Sharing prompt reading and expert layers between boxes, with RDMA messages to keep them in step.</li>
+      <li><b>Memory and caching.</b> Prefix caches, saved chats and long context that fits in the memory you have.</li>
+      <li><b>Quantization.</b> Mixed-precision packs, with quality checked next to speed.</li>
+      <li><b>The serving layer.</b> OpenAI-style APIs, tool calls, installers, and test tools such as a mock engine that needs no GPU.</li>
+    </ul>
+    <p class="note">I build on open engines and <a href="#credit">credit their authors</a>. If you need this for your own chip, system or engine, <a href="mailto:info@unsaltedbutter.ai?subject=Engine%20work">email me</a>.</p>
+  </section>
 
   <section id="upstream">
     <h2>Merged work</h2>
@@ -74,7 +88,7 @@
   </section>
 
   <section id="kinds">
-    <h2>What I change</h2>
+    <h2>Measured gains</h2>
     <p class="sub">Merged examples, with the numbers from each pull request. All were measured on DGX Sparks, one change or one small group at a time.</p>
     <div class="cards">
       <div class="card"><p class="kicker">GPU kernels</p><h3>Load a weight tile in one wave</h3><p>One of the expert kernels in janght-cuda went from <span class="m">204</span> to <span class="m">174 µs</span> a call, with identical answers. <a href="https://github.com/jjang-ai/janght-cuda/pull/3">PR 3</a></p></div>
@@ -105,7 +119,7 @@
 
   <section id="credit">
     <h2>Credit</h2>
-    <p>These engines belong to the people who wrote them: Eric (janght-cuda), Robert Aldridge (ALDRISE), bertholomus (TensorFold), Christopher Owen (spark-ds41f), satellitedown (qwengine), jesdga95 (Basalt), claidler (the two-Spark vLLM recipe) and Victor Cruz (vllm-exl3). My part is the fixes, tuning, model packs, testing and installers described here.</p>
+    <p>These engines belong to the people who wrote them: Eric (janght-cuda), Robert Aldridge (ALDRISE), bertholomus (TensorFold), Christopher Owen (spark-ds41f), satellitedown (qwengine), jesdga95 (Basalt), claidler (the two-Spark vLLM recipe) and Victor Cruz (vllm-exl3). My part is the features, fixes, tuning, model packs, testing and installers described here.</p>
   </section>
 </main>
 
