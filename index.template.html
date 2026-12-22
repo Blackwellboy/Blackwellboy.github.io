@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blackwellboy: AI inference engine work and hardware testing</title>
-<meta name="description" content="I make large open AI models run fast on DGX Spark and RTX hardware, fix the engines that serve them, and publish every result with its conditions.">
+<meta name="description" content="I design and build inference engine work that makes large open AI models run fast, and publish every result with its conditions.">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blackwellboy">
 <meta property="og:title" content="Blackwellboy: AI inference engine work and hardware testing">
-<meta property="og:description" content="I make large open AI models run fast on real hardware, fix the engines that serve them, and publish the results.">
+<meta property="og:description" content="I design and build inference engine work that makes large open AI models run fast, and publish the results.">
 <meta property="og:url" content="https://blackwellboy.github.io/">
 <meta property="og:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
 <meta property="og:image:width" content="1774">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Blackwellboy">
 <meta name="twitter:title" content="Blackwellboy: AI inference engine work and hardware testing">
-<meta name="twitter:description" content="I make large open AI models run fast on real hardware, fix the engines that serve them, and publish the results.">
+<meta name="twitter:description" content="I design and build inference engine work that makes large open AI models run fast, and publish the results.">
 <meta name="twitter:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
 <link rel="canonical" href="https://blackwellboy.github.io/">
 <link rel="stylesheet" href="site.css">
@@ -66,7 +66,7 @@
     <h2>What I can do</h2>
     <div class="tile-grid">
       <div class="test-tile"><span>01</span><h3>Engine design</h3><p>Design and write new parts of an inference engine: splitting a model over machines, guessing ahead, prompt caches, messages between boxes and the API on top.</p><p class="proof"><a href="engines.html#design">What I design</a></p></div>
-      <div class="test-tile"><span>02</span><h3>Data-centre hardware</h3><p>Hands-on experience with B200 and B300 systems and NVL72 racks, including racking, cabling, fibre splicing, commissioning and maintenance.</p><p class="proof"><a href="about.html">Background</a></p></div>
+      <div class="test-tile"><span>02</span><h3>Data-centre hardware</h3><p>Racking, cabling, fibre splicing, commissioning and maintenance on B200 and B300 systems, plus experience with NVL72 racks.</p><p class="proof"><a href="about.html">Background</a></p></div>
       <div class="test-tile"><span>03</span><h3>Engine performance</h3><p>Profile a serving engine, find where the time goes, then change kernels, scheduling, drafting or caching and prove the gain.</p><p class="proof"><a href="engines.html#kinds">Examples</a></p></div>
       <div class="test-tile"><span>04</span><h3>Multi-node bring-up</h3><p>Split one model over two, three or four machines with RoCE networking, and find the faults that only show up between boxes.</p><p class="proof"><a href="work.html#deployments">Deployments</a></p></div>
       <div class="test-tile"><span>05</span><h3>Quantization</h3><p>Build mixed-precision packs, match drafters to them, and check that quality survived as well as speed.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2#quality">Quality against speed</a></p></div>
