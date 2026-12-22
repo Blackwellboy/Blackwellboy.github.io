@@ -50,8 +50,8 @@
 <main>
 
   <div class="hero">
-    <h1>I make large AI models run fast on real hardware, and publish exactly how it went.</h1>
-    <p class="lede">I work on the engines that serve open models: GPU kernels, speculative decoding, multi-node networking, memory and quantization. My fixes are merged in the engines other people use.</p>
+    <h1>I design and build the engine work that makes large AI models run fast.</h1>
+    <p class="lede">GPU kernels, speculative decoding, multi-node networking, caching and quantization: I design it, build it, measure it and publish how it went. My code is merged in engines other people use, and I have hands-on data-centre experience with B200 and B300 systems and NVL72 racks.</p>
     <p class="actions"><a class="btn" href="hardware.html">Send hardware for testing</a> <a class="btn quiet" href="work.html">See the results</a></p>
 
     <div class="stats">
@@ -61,6 +61,20 @@
     </div>
     <p class="counted-at">Board: <a href="https://enntity.github.io/sparkmodelbench/">SparkModelBench</a>, 22 December 2026, <a href="work.html#oceans14-board">conditions here</a>. Merged count: <a href="https://github.com/search?q=author%3ABlackwellboy+is%3Apr+is%3Amerged+-user%3ABlackwellboy&amp;type=pullrequests">GitHub search</a>, same day. Registry count: generated from <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/cf319ff5b6cce4efcbabbbcddc4381e8174ae16d">model-serving-minefield at <code>cf319ff</code></a>, 2026-11-22.</p>
   </div>
+
+  <section id="capabilities">
+    <h2>What I can do</h2>
+    <div class="tile-grid">
+      <div class="test-tile"><span>01</span><h3>Engine design</h3><p>Design and write new parts of an inference engine: splitting a model over machines, guessing ahead, prompt caches, messages between boxes and the API on top.</p><p class="proof"><a href="engines.html#design">What I design</a></p></div>
+      <div class="test-tile"><span>02</span><h3>Data-centre hardware</h3><p>Hands-on experience with B200 and B300 systems and NVL72 racks, including racking, cabling, fibre splicing, commissioning and maintenance.</p><p class="proof"><a href="about.html">Background</a></p></div>
+      <div class="test-tile"><span>03</span><h3>Engine performance</h3><p>Profile a serving engine, find where the time goes, then change kernels, scheduling, drafting or caching and prove the gain.</p><p class="proof"><a href="engines.html#kinds">Examples</a></p></div>
+      <div class="test-tile"><span>04</span><h3>Multi-node bring-up</h3><p>Split one model over two, three or four machines with RoCE networking, and find the faults that only show up between boxes.</p><p class="proof"><a href="work.html#deployments">Deployments</a></p></div>
+      <div class="test-tile"><span>05</span><h3>Quantization</h3><p>Build mixed-precision packs, match drafters to them, and check that quality survived as well as speed.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2#quality">Quality against speed</a></p></div>
+      <div class="test-tile"><span>06</span><h3>Independent benchmarks</h3><p>Fresh prompts, matched settings, one to 128 users, prompt reading and long context, with raw data where it can be shared.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number">Qwen3.8-27B study</a></p></div>
+      <div class="test-tile"><span>07</span><h3>Soaks and stability</h3><p>Runs of ten hours and more that look for slowdowns, memory growth, heat and answers that quietly go wrong.</p><p class="proof"><a href="https://github.com/Blackwellboy/model-serving-minefield-evidence">Published soaks</a></p></div>
+      <div class="test-tile"><span>08</span><h3>Recipes people can run</h3><p>Pinned versions, checked downloads, an installer and an honest list of known limits, so others can repeat the result.</p><p class="proof"><a href="engines.html#builds">Public builds</a></p></div>
+    </div>
+  </section>
 
   <section id="best-work">
     <h2>Best work</h2>
@@ -92,18 +106,6 @@
       </div>
     </div>
     <p class="note">These are different setups and test methods, so the numbers don't compare with each other. The linked pages give the settings.</p>
-  </section>
-
-  <section id="capabilities">
-    <h2>What I can do</h2>
-    <div class="tile-grid">
-      <div class="test-tile"><span>01</span><h3>Engine performance</h3><p>Profile a serving engine, find where the time goes, then change kernels, scheduling, drafting or caching and prove the gain.</p><p class="proof"><a href="engines.html#kinds">Examples</a></p></div>
-      <div class="test-tile"><span>02</span><h3>Multi-node bring-up</h3><p>Split one model over two, three or four machines with RoCE networking, and find the faults that only show up between boxes.</p><p class="proof"><a href="work.html#deployments">Deployments</a></p></div>
-      <div class="test-tile"><span>03</span><h3>Quantization</h3><p>Build mixed-precision packs, match drafters to them, and check that quality survived as well as speed.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2#quality">Quality against speed</a></p></div>
-      <div class="test-tile"><span>04</span><h3>Independent benchmarks</h3><p>Fresh prompts, matched settings, one to 128 users, prompt reading and long context, with raw data where it can be shared.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number">Qwen3.8-27B study</a></p></div>
-      <div class="test-tile"><span>05</span><h3>Soaks and stability</h3><p>Runs of ten hours and more that look for slowdowns, memory growth, heat and answers that quietly go wrong.</p><p class="proof"><a href="https://github.com/Blackwellboy/model-serving-minefield-evidence">Published soaks</a></p></div>
-      <div class="test-tile"><span>06</span><h3>Recipes people can run</h3><p>Pinned versions, checked downloads, an installer and an honest list of known limits, so others can repeat the result.</p><p class="proof"><a href="engines.html#builds">Public builds</a></p></div>
-    </div>
   </section>
 
   <section id="partners">
