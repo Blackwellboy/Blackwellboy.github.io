@@ -454,3 +454,50 @@ footer p + p { margin-top: var(--s3); }
   .table-wrap.stack td { border-top: 0; }
   .table-wrap.stack td:last-child { grid-column: 1 / -1; padding-top: 0; }
 }
+
+/* --- scroll-driven GPU build (home) ---------------------------------- */
+html { overflow-x: clip; }
+.rig { width: 100vw; margin-left: calc(50% - 50vw); }
+.rig-stage { position: relative; }
+.rig-still { display: block; width: 100%; max-width: 66rem; height: auto; margin: 0 auto; }
+.rig canvas { display: none; }
+.rig-steps { max-width: var(--shell); margin: var(--s5) auto 0; padding: 0 var(--pad); display: grid; gap: var(--s5); }
+.rig-step .kicker { margin: 0 0 var(--s2); font-family: var(--mono); font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sodium); }
+.rig-step h2 {
+  margin: 0; padding: 0; border: 0; text-shadow: none; text-transform: none; letter-spacing: -.011em;
+  font-family: var(--serif); font-weight: 400; font-size: clamp(1.45rem, 1.1rem + 1.7vw, 2.3rem); line-height: 1.18; color: var(--ink); text-wrap: balance;
+}
+.rig-step p:last-child { margin: var(--s3) 0 0; max-width: 34ch; }
+.rig-hint, .rig-note { font-family: var(--mono); font-size: .8125rem; color: var(--muted); }
+.rig-note { max-width: var(--shell); margin: var(--s4) auto 0; padding: 0 var(--pad); }
+.rig:not(.live) .rig-hint { display: none; }
+
+.rig.live { height: 560vh; }
+.rig.live .rig-stage { position: sticky; top: var(--navh); height: calc(100vh - var(--navh)); height: calc(100svh - var(--navh)); overflow: hidden; }
+.rig.live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.rig.live.drawn canvas { opacity: 1; }
+.rig.live .rig-still { position: absolute; inset: 0; max-width: none; height: 100%; object-fit: contain; }
+.rig.live.drawn .rig-still { visibility: hidden; }
+.rig.live .rig-steps { position: absolute; inset: 0; max-width: 76rem; margin: 0 auto; padding: 0 var(--pad); display: block; pointer-events: none; }
+.rig.live .rig-step {
+  position: absolute; left: var(--pad); bottom: 11%; max-width: 25rem;
+  opacity: 0; transform: translateY(1.1rem); transition: opacity .35s ease, transform .5s cubic-bezier(.2, .7, .2, 1);
+  text-shadow: 0 0 18px var(--ground), 0 0 6px var(--ground);
+}
+.rig.live .rig-step h2 { text-shadow: inherit; }
+.rig.live .rig-step.on { opacity: 1; transform: none; }
+.rig.live .rig-note { position: absolute; right: var(--pad); bottom: var(--s3); margin: 0; padding: 0; font-size: .6875rem; }
+@media (max-width: 47.99em) {
+  .rig.live { height: 460vh; }
+  .rig.live .rig-step { bottom: 3.2rem; right: var(--pad); max-width: none; }
+}
+
+/* --- light touches: cards ease in as they arrive, and lift on hover --- */
+.card, .test-tile { transition: border-color .2s ease, background-color .2s ease; }
+@media (hover: hover) { .card:hover, .test-tile:hover { border-color: var(--sodium-deep); background-color: #11141a; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card, .test-tile, .stat, .repo-strip > a, .table-wrap { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    @keyframes arrive { from { opacity: .15; translate: 0 1.4rem; } to { opacity: 1; translate: 0 0; } }
+  }
+}
