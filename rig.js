@@ -27,7 +27,8 @@
   }
   function tidy(at) {
     for (let k = 0; k <= KEEP; k++) for (const i of [at + k * dir, at - k * dir]) if (i >= 0 && i <= LAST && k <= (i === at + k * dir ? KEEP : 2)) decode(i);
-    for (const [i, m] of maps) if (Math.abs(i - at) > KEEP + 3) { m.close(); maps.delete(i); }
+    const hold = nearest(at); // on a slow connection the closest loaded frame can be far away: keep it on screen
+    for (const [i, m] of maps) if (i !== hold && Math.abs(i - at) > KEEP + 3) { m.close(); maps.delete(i); }
   }
   function nearest(at) {
     let best = -1;
