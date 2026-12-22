@@ -30,11 +30,12 @@
     <a href="index.html" class="brand">BLACKWELLBOY</a>
     <div class="nav-links">
       <a href="work.html">Work</a>
+      <a href="engines.html">Engines</a>
       <a href="models.html" aria-current="page">Models</a>
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
       <a href="corrections.html">Corrections</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="hardware.html" class="cta">Send hardware</a>
       <a href="https://github.com/Blackwellboy" class="ext">GitHub</a>
       <a href="https://x.com/Blackwellboy" class="ext x-link">X</a>
     </div>
@@ -53,6 +54,32 @@
     <p class="sub">The models with the strongest public trail: bring-up work, repeatable measurements, long runs or dedicated repositories.</p>
 
     <div class="model-grid">
+      <article class="model-card" id="deepseek-v41">
+        <div class="model-top"><span class="badge">Full deployment</span><span class="model-size">763B MoE</span></div>
+        <h3>DeepSeek-V4.1-Flash</h3>
+        <p>My main model since October. The 1017 version runs on two Sparks as BLACKFOLD, and the 1214 version on two and four Sparks as Ocean's 12 and Ocean's 14, across four different engines.</p>
+        <div class="receipt">
+          <span><b>Hardware</b> 2× and 4× DGX Spark</span>
+          <span><b>Engines</b> TensorFold · janght-cuda · ALDRISE · spark-ds41f</span>
+          <span><b>Focus</b> kernels · drafting · RoCE · long context</span>
+          <span><b>Board</b> 94.9 on SparkModelBench, four Sparks</span>
+        </div>
+        <p class="evidence-links"><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">four Sparks</a> · <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">two Sparks</a> · <a href="https://github.com/Blackwellboy/DeepSeek-V4.1-Flash-1017-BLACKFOLD-TP2">1017</a> · <a href="work.html#oceans14-board">board conditions</a></p>
+      </article>
+
+      <article class="model-card" id="qwen4">
+        <div class="model-top"><span class="badge">Full deployment</span><span class="model-size">35B MoE</span></div>
+        <h3>Qwen4-35B-A3B</h3>
+        <p>Seven public builds, from one graphics card to two Sparks. I made the quantized packs, trained a matched drafter and compared the engines on the same prompts.</p>
+        <div class="receipt">
+          <span><b>Hardware</b> RTX 5090 · 1× and 2× DGX Spark</span>
+          <span><b>Engines</b> qwengine · Basalt · ALDRISE · Hibana · vLLM</span>
+          <span><b>Formats</b> NVFP4 · GPTQ · QTIP</span>
+          <span><b>Measured</b> 1 to 128 users, prompts up to 495K tokens</span>
+        </div>
+        <p class="evidence-links"><a href="engines.html#builds">builds</a> · <a href="work.html#qwen4-tp2">two-Spark study</a></p>
+      </article>
+
       <article class="model-card" id="kimi-k3">
         <div class="model-top"><span class="badge">Deployment recipe</span><span class="model-size">~330 GB GGUF</span></div>
         <h3>Kimi K3 Neuron</h3>
@@ -138,6 +165,8 @@
     <p class="sub">Useful first-hand evidence without pretending every model below received the same depth of campaign.</p>
 
     <div class="compact-grid">
+      <article class="compact-card"><span class="badge quiet">Engine study</span><h3>Qwen3.8-27B</h3><p>Engines and quants compared on one RTX 5090 and three Sparks, including the setups that failed the correctness check.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number">study</a></p></article>
+      <article class="compact-card"><span class="badge quiet">Vision test</span><h3>MiniCPM-V 4.7 35B-A3B</h3><p>Three ways to fit it on one RTX 5090, with the same vision, speed and long-context tests on each.</p><p class="proof"><a href="https://github.com/Blackwellboy/minicpm-v47-35b-rtx5090">results</a></p></article>
       <article class="compact-card"><span class="badge quiet">Control + campaign</span><h3>Qwen 3.6 35B-A3B</h3><p>NVFP4 and bf16 lanes used for head-to-head quality, reasoning-gate controls, ceiling behaviour, MoE routing and harness checks.</p><p class="proof"><a href="https://github.com/Blackwellboy/laguna-s21-lab/tree/main/head-to-head">head-to-head</a> · <a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/models/README.md">model map</a></p></article>
       <article class="compact-card"><span class="badge quiet">Targeted test</span><h3>Qwen 3.6 27B</h3><p>llama.cpp and NVFP4/dequant work around generation defaults, thinking controls, budget floors and quantisation fidelity.</p><p class="proof"><a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/models/README.md">evidence map</a></p></article>
       <article class="compact-card"><span class="badge quiet">Targeted test</span><h3>Qwen 3.5 9B</h3><p>GGUF / llama.cpp checks for generation-config defaults and model-family output-budget assumptions.</p><p class="proof"><a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/models/README.md">evidence map</a></p></article>

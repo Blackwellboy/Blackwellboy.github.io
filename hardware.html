@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send hardware for testing: Blackwellboy</title>
+<meta name="description" content="Independent testing of GPUs, AI workstations, networking, storage and cooling with large open models. What gets measured, what gets published and how to start.">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blackwellboy">
+<meta property="og:title" content="Send hardware for testing: Blackwellboy">
+<meta property="og:description" content="Independent testing of AI hardware with large open models: what gets measured, what gets published and how to start.">
+<meta property="og:url" content="https://blackwellboy.github.io/hardware.html">
+<meta property="og:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
+<meta property="og:image:width" content="1774">
+<meta property="og:image:height" content="887">
+<meta property="og:image:alt" content="Blackwellboy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Blackwellboy">
+<meta name="twitter:title" content="Send hardware for testing: Blackwellboy">
+<meta name="twitter:description" content="Independent testing of AI hardware with large open models: what gets measured, what gets published and how to start.">
+<meta name="twitter:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
+<link rel="canonical" href="https://blackwellboy.github.io/hardware.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-in">
+    <a href="index.html" class="brand">BLACKWELLBOY</a>
+    <div class="nav-links">
+      <a href="work.html">Work</a>
+      <a href="engines.html">Engines</a>
+      <a href="models.html">Models</a>
+      <a href="tools.html">Tools</a>
+      <a href="about.html">About</a>
+      <a href="corrections.html">Corrections</a>
+      <a href="hardware.html" class="cta" aria-current="page">Send hardware</a>
+      <a href="https://github.com/Blackwellboy" class="ext">GitHub</a>
+      <a href="https://x.com/Blackwellboy" class="ext x-link">X</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="page-head">
+    <p class="eyebrow">Blackwellboy / Hardware partners</p>
+    <h1>Send me hardware. I'll show people what it really does.</h1>
+    <p class="lede">I run large open models on it, tune the engine for it, and publish the numbers with the settings that produced them. When something breaks, I find out why, and I send the fix upstream where I can.</p>
+    <p class="actions"><a class="btn" href="mailto:info@unsaltedbutter.ai?subject=Hardware%20for%20testing">Email me</a> <a class="btn quiet" href="https://x.com/Blackwellboy">DM on X</a></p>
+  </header>
+
+  <section id="you-get">
+    <h2>What you get</h2>
+    <ul class="plain">
+      <li><b>Real model results.</b> Writing speed for one user up to many, prompt reading, time to first word and long context, on models people actually run.</li>
+      <li><b>A setup others can copy.</b> A public repository with pinned versions, settings and known limits. My recent builds come with an installer.</li>
+      <li><b>Problems found and explained.</b> Driver, toolchain, network and memory faults, with steps to repeat them. General ones go into the <a href="https://github.com/Blackwellboy/model-serving-minefield">Minefield registry</a>.</li>
+      <li><b>Engine work, not only a benchmark.</b> If the software leaves speed on the table, I can work on the engine itself. <a href="engines.html">See what I've had merged</a>.</li>
+      <li><b>Public write-ups.</b> Results go on GitHub and this site, and I post about them on <a href="https://x.com/Blackwellboy">X</a>.</li>
+    </ul>
+  </section>
+
+  <section id="good-fit">
+    <h2>What I'd like to test</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Hardware</th><th>What I'd find out</th></tr></thead>
+      <tbody>
+        <tr><td>GPUs and accelerators</td><td>Speed per user and in total, which precision formats really pay off, how much context fits</td></tr>
+        <tr><td>AI workstations and small servers</td><td>Which models fit, sustained speed under load, heat and clocks over long runs</td></tr>
+        <tr><td>200G+ network cards, switches and cables</td><td>How well one model scales over several boxes, what the network costs per word, how links fail</td></tr>
+        <tr><td>Fast NVMe storage</td><td>Load times for models of several hundred GB, and serving model tables straight from disk</td></tr>
+        <tr><td>Cooling and power</td><td>What it does for sustained tokens per second, beyond the temperature reading</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="measured">
+    <h2>What gets measured</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Test</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Writing speed</td><td>Code, prose and chat, with a fresh prompt each time so caching can't flatter the result</td></tr>
+        <tr><td>Many users</td><td>Total and per-user speed as users are added, until it stops scaling</td></tr>
+        <tr><td>Prompt reading</td><td>Short prompts up to the longest context that fits, first read and repeat read</td></tr>
+        <tr><td>Quality</td><td>Maths, knowledge, code and tool-call checks, so a faster setup can't hide a worse one</td></tr>
+        <tr><td>Long runs</td><td>Hours of load, with errors, memory, clocks and temperature logged</td></tr>
+        <tr><td>Setup</td><td>What it took to get going from a clean machine, and what the manual missed</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">The mix depends on the product. We agree the plan before I start.</p>
+  </section>
+
+  <section id="rules">
+    <h2>Ground rules</h2>
+    <p class="sub">These protect your product as much as my readers.</p>
+    <ul class="plain">
+      <li><b>I publish what I measure.</b> Good or bad, with the settings. Nobody buys a result.</li>
+      <li><b>You see it first.</b> I send you the findings before they go up, so you can correct a fact or suggest a better setting. The conclusions stay mine.</li>
+      <li><b>Support is disclosed.</b> Every write-up says who supplied the hardware and whether it was a loan or a gift.</li>
+      <li><b>Mistakes get fixed in public.</b> There is a <a href="corrections.html">corrections page</a>, and it has entries.</li>
+    </ul>
+  </section>
+
+  <section id="today">
+    <h2>What's in the lab today</h2>
+    <div class="spec-list">
+      <div><b>6× NVIDIA DGX Spark (GB10, 128 GB each)</b><span>Used alone, in pairs over one 200G cable, and four at a time through a 200G switch</span></div>
+      <div><b>1× RTX 5090 workstation (32 GB)</b><span>Single-card serving, long context and quantization work</span></div>
+      <div><b>Apple silicon</b><span>MLX and very low-bit models</span></div>
+    </div>
+    <p class="note">Before this I worked hands-on in data centres with B200 and B300-class GPU systems: racking, cabling, fibre splicing, commissioning and maintenance. New hardware goes to someone who knows how to install it.</p>
+  </section>
+
+  <section id="proof">
+    <h2>Examples to check</h2>
+    <div class="repo-strip">
+      <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be"><b>A full public build</b><span>Speed, quality, rivals who are ahead, and an install</span></a>
+      <a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number"><b>A hardware and engine study</b><span>One model on an RTX 5090 and three Sparks</span></a>
+      <a href="https://github.com/Blackwellboy/MiniMax-M3-2x-DGX-Spark-stock-driver"><b>A driver problem, solved</b><span>428B model on two Sparks with the stock driver</span></a>
+      <a href="https://github.com/Blackwellboy/minicpm-v47-35b-rtx5090"><b>A vision model on one card</b><span>Three formats, same tests, raw rows published</span></a>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>How to start</h2>
+    <ol class="steps">
+      <li>Email <a href="mailto:info@unsaltedbutter.ai?subject=Hardware%20for%20testing">info@unsaltedbutter.ai</a> or DM <a href="https://x.com/Blackwellboy">@Blackwellboy</a>. Say what the product is, whether it's a loan or to keep, and any embargo.</li>
+      <li>I reply with the models and tests I'd run on it.</li>
+      <li>We agree the plan, the dates and who pays shipping.</li>
+      <li>I test it, send you the findings, then publish.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Measured numbers keep the conditions that produced them. Registry counts are generated from source.</p>
+  <p>If something here does not check out, open an issue and it gets corrected in place, with a date.</p>
+</footer>
+
+</body>
+</html>

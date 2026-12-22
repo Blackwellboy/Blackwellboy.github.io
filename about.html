@@ -30,11 +30,12 @@
     <a href="index.html" class="brand">BLACKWELLBOY</a>
     <div class="nav-links">
       <a href="work.html">Work</a>
+      <a href="engines.html">Engines</a>
       <a href="models.html">Models</a>
       <a href="tools.html">Tools</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="corrections.html">Corrections</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="hardware.html" class="cta">Send hardware</a>
       <a href="https://github.com/Blackwellboy" class="ext">GitHub</a>
       <a href="https://x.com/Blackwellboy" class="ext x-link">X</a>
     </div>
@@ -54,7 +55,10 @@
     <p>In the lab, the habits are the same: pin the build, change one thing at a time, keep the failed runs, and separate model behaviour from serving behaviour before drawing a conclusion.</p>
 
     <h3 class="sh">The lab</h3>
-    <p>The public lab footprint spans five DGX Sparks, an RTX 5090 workstation and Apple silicon. The mix is intentional: different memory systems, runtimes and deployment shapes make it easier to tell a checkpoint problem from a serving-path problem.</p>
+    <p>The lab has six DGX Sparks, an RTX 5090 workstation and Apple silicon. The mix is intentional: different memory systems, runtimes and deployment shapes make it easier to tell a checkpoint problem from a serving-path problem.</p>
+
+    <h3 class="sh">How I work</h3>
+    <p>I use AI coding agents heavily for engine code, test runs and write-ups. I set the direction, review what gets published and answer for every claim.</p>
 
     <h3 class="sh">How I publish</h3>
     <p>Every number has a lane. Fixed-run measurements keep their exact runtime, hardware and test conditions. Facts about a live repository are generated from source. Open questions stay labelled as open. Negative results and corrections stay visible instead of being cleaned out of the story.</p>
@@ -78,22 +82,27 @@
       <div>
         <h3 class="sh">Hardware used publicly</h3>
         <div class="spec-list">
-          <div><b>DGX Spark / GB10</b><span>large-model serving, TP, speculative decode, long context, soaks</span></div>
-          <div><b>RTX 5090</b><span>single-node comparisons, llama.cpp / DFlash-style targeted tests</span></div>
+          <div><b>DGX Spark / GB10</b><span>one, two and four at a time: kernels, drafting, RoCE, long context, soaks</span></div>
+          <div><b>RTX 5090</b><span>single-card serving, quantization, engine comparisons</span></div>
           <div><b>Apple silicon</b><span>MLX and ultra-low-bit / ternary model work</span></div>
         </div>
       </div>
       <div>
         <h3 class="sh">Serving stacks</h3>
         <p>The Minefield's explicit first-hand markers currently cover llama.cpp, MLX, Ollama, sglang and vLLM. Separate public Kimi work also covers SparkInfer. Other stack pages in the registry remain clearly marked when they are documentation or upstream evidence rather than my measurement.</p>
-        <div class="runtime-tags"><span>vLLM</span><span>SparkInfer</span><span>llama.cpp</span><span>SGLang</span><span>MLX</span><span>Ollama</span><span>HF Transformers</span></div>
+        <div class="runtime-tags"><span>vLLM</span><span>SparkInfer</span><span>llama.cpp</span><span>SGLang</span><span>MLX</span><span>Ollama</span><span>HF Transformers</span><span>janght-cuda</span><span>ALDRISE</span><span>TensorFold</span><span>qwengine</span><span>Basalt</span></div>
       </div>
     </div>
   </section>
 
+  <section id="partners">
+    <h2>Work with me</h2>
+    <p>I'm looking for hardware to test and publish on. The <a href="hardware.html">hardware page</a> says what I measure, what you get and the ground rules.</p>
+  </section>
+
   <section id="models-link">
     <h2>The model wall</h2>
-    <p>Laguna, Qwen, DeepSeek, Kimi, Hy3, MiniMax, Nemotron, Bonsai, Muse and other targeted lanes now have a dedicated <a href="models.html">Models</a> page. It distinguishes full deployments from full campaigns, targeted tests and controls instead of pretending every name received the same depth of work.</p>
+    <p>DeepSeek, Qwen, Laguna, Kimi, Hy3, MiniMax, Nemotron, Bonsai, Muse and other targeted lanes now have a dedicated <a href="models.html">Models</a> page. It distinguishes full deployments from full campaigns, targeted tests and controls instead of pretending every name received the same depth of work.</p>
   </section>
 
   <section id="uptake">
