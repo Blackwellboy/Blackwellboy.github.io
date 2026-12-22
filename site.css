@@ -415,3 +415,40 @@ footer p + p { margin-top: var(--s3); }
 @media (prefers-contrast: more) {
   :root { --muted: var(--body); --rule: var(--rule-lit); --sodium-deep: var(--sodium); }
 }
+
+/* --- actions, tables and steps (engines, hardware) ------------------ */
+.actions { margin-top: var(--s5); display: flex; flex-wrap: wrap; gap: var(--s3); }
+.btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.1rem;
+  font-family: var(--mono); font-size: .9375rem; font-weight: 500;
+  color: var(--ground); background: var(--sodium); border: 1px solid var(--sodium);
+  text-decoration: none;
+}
+.btn:hover { color: var(--ground); background: #ffc35a; border-color: #ffc35a; }
+.btn.quiet { color: var(--ink); background: transparent; border-color: var(--rule-lit); }
+.btn.quiet:hover { color: var(--sodium); border-color: var(--sodium-deep); }
+.nav a.cta { color: var(--sodium); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.5; }
+.table-wrap th, .table-wrap td { padding: var(--s3) var(--s4); text-align: left; vertical-align: top; }
+.table-wrap th {
+  font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); background: var(--raise);
+}
+.table-wrap td { border-top: 1px solid var(--rule); }
+.table-wrap td:first-child { color: var(--ink); }
+.table-wrap small { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.table-wrap .n { font-family: var(--mono); color: var(--sodium); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.steps { margin: 0; padding-left: 1.4em; display: grid; gap: var(--s3); max-width: 66ch; }
+.steps li::marker { font-family: var(--mono); color: var(--sodium); }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+
+@media (max-width: 47.99em) {
+  .table-wrap th, .table-wrap td { padding: .6rem .7rem; }
+  .table-wrap.stack thead { display: none; }
+  .table-wrap.stack tr { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--rule); }
+  .table-wrap.stack td { border-top: 0; }
+  .table-wrap.stack td:last-child { grid-column: 1 / -1; padding-top: 0; }
+}

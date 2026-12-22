@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engines: Blackwellboy</title>
+<meta name="description" content="Merged work in janght-cuda, ALDRISE, TensorFold and vLLM EXL3, plus the public model builds that run on them.">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blackwellboy">
+<meta property="og:title" content="Engines: Blackwellboy">
+<meta property="og:description" content="Merged work in AI inference engines, with measured results, plus the public builds that run on them.">
+<meta property="og:url" content="https://blackwellboy.github.io/engines.html">
+<meta property="og:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
+<meta property="og:image:width" content="1774">
+<meta property="og:image:height" content="887">
+<meta property="og:image:alt" content="Blackwellboy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Blackwellboy">
+<meta name="twitter:title" content="Engines: Blackwellboy">
+<meta name="twitter:description" content="Merged work in AI inference engines, with measured results, plus the public builds that run on them.">
+<meta name="twitter:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
+<link rel="canonical" href="https://blackwellboy.github.io/engines.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-in">
+    <a href="index.html" class="brand">BLACKWELLBOY</a>
+    <div class="nav-links">
+      <a href="work.html">Work</a>
+      <a href="engines.html" aria-current="page">Engines</a>
+      <a href="models.html">Models</a>
+      <a href="tools.html">Tools</a>
+      <a href="about.html">About</a>
+      <a href="corrections.html">Corrections</a>
+      <a href="hardware.html" class="cta">Send hardware</a>
+      <a href="https://github.com/Blackwellboy" class="ext">GitHub</a>
+      <a href="https://x.com/Blackwellboy" class="ext x-link">X</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="page-head">
+    <p class="eyebrow">Blackwellboy / Engines</p>
+    <h1>The software between the model and the GPU is where I spend my time.</h1>
+    <p class="lede">I run other people's inference engines hard, find what is slow or wrong, and send the fix back with a measurement. As of 22 December 2026, 52 of my pull requests are merged across seven outside projects.</p>
+  </header>
+
+  <nav class="section-jump" aria-label="Engine sections">
+    <a href="#upstream">Merged work</a>
+    <a href="#kinds">What I change</a>
+    <a href="#builds">Public builds</a>
+    <a href="#credit">Credit</a>
+  </nav>
+
+  <section id="upstream">
+    <h2>Merged work</h2>
+    <p class="sub"><a href="https://github.com/search?q=author%3ABlackwellboy+is%3Apr+is%3Amerged+-user%3ABlackwellboy&amp;type=pullrequests">See all of it on GitHub</a>.</p>
+    <div class="table-wrap stack"><table>
+      <thead><tr><th>Project</th><th>Merged</th><th>What it covers</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/jjang-ai/janght-cuda">janght-cuda</a><br><small>DeepSeek on Spark and RTX PRO</small></td><td class="n">31</td><td>Kernels, drafting, RDMA control messages, splitting prompt reading over two Sparks, a mock engine so tests run without a GPU</td></tr>
+        <tr><td><a href="https://github.com/Aldrise/aldrise-qwen4-spark">ALDRISE</a><br><small>Qwen4 on Spark</small></td><td class="n">7</td><td>Prefix cache, OpenAI API behaviour, bursts of many users, startup errors. An eighth change, <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/35">PR 35</a>, was built into the engine with credit</td></tr>
+        <tr><td><a href="https://github.com/bertholomus/TensorFold">TensorFold</a><br><small>DeepSeek on several Sparks</small></td><td class="n">7</td><td>Short requests during long prompts, RDMA timeouts, reading tables ahead, a memory leak, tool-call streaming</td></tr>
+        <tr><td><a href="https://github.com/vcruz305/vllm-exl3">vllm-exl3</a> and its DeepSeek recipe</td><td class="n">3</td><td>Mixed-precision expert loading, safe loading on shared-memory machines, a four-Spark path</td></tr>
+        <tr><td><a href="https://github.com/TheTom/offlabel">offlabel</a></td><td class="n">3</td><td>Test probes for thinking models, and a correction to my own soak figures</td></tr>
+        <tr><td><a href="https://github.com/Enntity/sparkmodelbench">SparkModelBench</a></td><td class="n">1</td><td>The Ocean's 14 four-Spark result</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">I also filed <a href="https://github.com/REXL3/REXL3/issues?q=author%3ABlackwellboy">29 reports on REXL3</a>, and have a <a href="https://github.com/vllm-project/vllm/pull/55692">sparse-attention bounds fix</a> open on vLLM.</p>
+  </section>
+
+  <section id="kinds">
+    <h2>What I change</h2>
+    <p class="sub">Merged examples, with the numbers from each pull request. All were measured on DGX Sparks, one change or one small group at a time.</p>
+    <div class="cards">
+      <div class="card"><p class="kicker">GPU kernels</p><h3>Load a weight tile in one wave</h3><p>One of the expert kernels in janght-cuda went from <span class="m">204</span> to <span class="m">174 µs</span> a call, with identical answers. <a href="https://github.com/jjang-ai/janght-cuda/pull/3">PR 3</a></p></div>
+      <div class="card"><p class="kicker">Speculative decoding</p><h3>Guess ahead for several users at normal temperature</h3><p>Two Sparks writing code went from <span class="m">89</span> to <span class="m">135 tok/s</span> in total for 4 users, and <span class="m">113</span> to <span class="m">153</span> for 8. All 256 replies matched the same request sent alone. <a href="https://github.com/jjang-ai/janght-cuda/pull/31">PR 31</a></p></div>
+      <div class="card"><p class="kicker">Multi-node</p><h3>Split prompt reading over two boxes</h3><p>Each Spark reads half the rows and swaps results over RoCE while the other half works. A 32K prompt went from about <span class="m">3,050</span> to <span class="m">3,350 tok/s</span>. <a href="https://github.com/jjang-ai/janght-cuda/pull/20">PR 20</a></p></div>
+      <div class="card"><p class="kicker">Caching</p><h3>Ask a second question about a long document</h3><p>The first word of the answer on a 128K document came after <span class="m">0.15 s</span>, down from <span class="m">9.4 s</span>. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/17">PR 17</a></p></div>
+      <div class="card"><p class="kicker">Reliability</p><h3>Survive a burst of requests</h3><p>With 64 streams arriving at once, valid answers went from <span class="m">39</span> to <span class="m">128</span> out of 128. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/19">PR 19</a></p></div>
+      <div class="card"><p class="kicker">API behaviour</p><h3>Do what the OpenAI API promises</h3><p>Stop strings and response formats were ignored in chat. The API test suite went from <span class="m">18</span> to <span class="m">25</span> out of 25. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/15">PR 15</a></p></div>
+    </div>
+  </section>
+
+  <section id="builds">
+    <h2>Public builds</h2>
+    <p class="sub">Working setups that anyone with the hardware can run. Writing speeds are for one user, in tokens per second.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Build</th><th>Hardware</th><th>Engine</th><th>Code</th><th>Prose</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">Ocean's 14</a><br><small>DeepSeek-V4.1-Flash</small></td><td>4× Spark</td><td>ALDRISE DSV41</td><td class="n">111.5</td><td class="n">67.3</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12</a><br><small>DeepSeek-V4.1-Flash</small></td><td>2× Spark</td><td>janght-cuda</td><td class="n">112.9</td><td class="n">58.7</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/qwen4-optimus-crime">Optimus Crime</a><br><small>Qwen4-35B-A3B</small></td><td>RTX 5090</td><td>qwengine</td><td class="n">753</td><td class="n">505</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/qwen4-the-italian-job-release">The Italian Job</a><br><small>Qwen4-35B-A3B</small></td><td>1× Spark</td><td>ALDRISE V8.1</td><td class="n">281.2</td><td class="n">–</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2">BE two-Spark</a><br><small>Qwen4-35B-A3B</small></td><td>2× Spark</td><td>vLLM</td><td class="n">221–229</td><td class="n">125–135</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/qwen4-be-spark">BE one-Spark</a><br><small>Qwen4-35B-A3B</small></td><td>1× Spark</td><td>Basalt + patches</td><td class="n">170–177</td><td class="n">100–104</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Thinking off. Ocean's 12 was measured at temperature 1 and the others at temperature 0, except The Italian Job, whose page doesn't say. Prompts and test tools differ between builds, so read down a repository, not across this table. The Italian Job is a release candidate and was measured with the GPU clock capped at 2,000 MHz. Several builds use community fine-tunes with fewer refusals; each repository names its weights and their licence.</p>
+  </section>
+
+  <section id="credit">
+    <h2>Credit</h2>
+    <p>These engines belong to the people who wrote them: Eric (janght-cuda), Robert Aldridge (ALDRISE), bertholomus (TensorFold), Christopher Owen (spark-ds41f), satellitedown (qwengine), jesdga95 (Basalt), claidler (the two-Spark vLLM recipe) and Victor Cruz (vllm-exl3). My part is the fixes, tuning, model packs, testing and installers described here.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Measured numbers keep the conditions that produced them. Registry counts are generated from source.</p>
+  <p>If something here does not check out, open an issue and it gets corrected in place, with a date.</p>
+</footer>
+
+</body>
+</html>

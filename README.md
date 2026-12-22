@@ -9,7 +9,9 @@ Live: https://blackwellboy.github.io/
 
 The site is deliberately a curated public layer over the GitHub repos rather than a copy of them.
 
-- `index.html` — Home: wordmark, positioning, live Minefield stats, services, contact
+- `index.html` — Home: wordmark, positioning, best work, capabilities, contact
+- `hardware.html` — for hardware companies: what gets measured, what they get, ground rules, how to start
+- `engines.html` — merged upstream engine work, public builds and credit
 - `work.html` — strongest deployments, failure files, selected research, reproduction links
 - `models.html` — model wall, with evidence-depth labels: deployment, campaign, targeted test, control
 - `tools.html` — diagnosis workflow, Minefield tools, playbooks, deployment references and integrity

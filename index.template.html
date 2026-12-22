@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blackwellboy — independent AI systems testing and deployment engineering</title>
-<meta name="description" content="Independent AI systems testing, model-serving diagnosis and multi-node deployment engineering. Reproducible measurements, raw data, public corrections and deployment recipes from real hardware.">
+<title>Blackwellboy: AI inference engine work and hardware testing</title>
+<meta name="description" content="I make large open AI models run fast on DGX Spark and RTX hardware, fix the engines that serve them, and publish every result with its conditions.">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blackwellboy">
-<meta property="og:title" content="Blackwellboy">
-<meta property="og:description" content="Independent AI systems testing and deployment engineering, with reproducible measurements, raw data and public corrections.">
+<meta property="og:title" content="Blackwellboy: AI inference engine work and hardware testing">
+<meta property="og:description" content="I make large open AI models run fast on real hardware, fix the engines that serve them, and publish the results.">
 <meta property="og:url" content="https://blackwellboy.github.io/">
 <meta property="og:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
 <meta property="og:image:width" content="1774">
@@ -17,8 +17,8 @@
 <meta property="og:image:alt" content="Blackwellboy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Blackwellboy">
-<meta name="twitter:title" content="Blackwellboy">
-<meta name="twitter:description" content="Independent AI systems testing and deployment engineering, with reproducible measurements and raw data.">
+<meta name="twitter:title" content="Blackwellboy: AI inference engine work and hardware testing">
+<meta name="twitter:description" content="I make large open AI models run fast on real hardware, fix the engines that serve them, and publish the results.">
 <meta name="twitter:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
 <link rel="canonical" href="https://blackwellboy.github.io/">
 <link rel="stylesheet" href="site.css">
@@ -30,11 +30,12 @@
     <a href="index.html" class="brand" aria-current="page">BLACKWELLBOY</a>
     <div class="nav-links">
       <a href="work.html">Work</a>
+      <a href="engines.html">Engines</a>
       <a href="models.html">Models</a>
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
       <a href="corrections.html">Corrections</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="hardware.html" class="cta">Send hardware</a>
       <a href="https://github.com/Blackwellboy" class="ext">GitHub</a>
       <a href="https://x.com/Blackwellboy" class="ext x-link">X</a>
     </div>
@@ -49,75 +50,78 @@
 <main>
 
   <div class="hero">
-    <h1>Independent AI systems testing and deployment engineering.</h1>
-    <p class="lede">I test model-serving stacks on real hardware, publish the conditions and raw data, and keep the failures, reversals and corrections visible alongside the wins.</p>
-    <p>My background is hands-on data-centre deployment — B200/B300-class GPU systems, fibre, commissioning and maintenance — and I bring the same discipline to the multi-node model-serving work in my own lab.</p>
+    <h1>I make large AI models run fast on real hardware, and publish exactly how it went.</h1>
+    <p class="lede">I work on the engines that serve open models: GPU kernels, speculative decoding, multi-node networking, memory and quantization. My lab runs six NVIDIA DGX Sparks and an RTX 5090, and my fixes are merged in the engines other people use.</p>
+    <p class="actions"><a class="btn" href="hardware.html">Send hardware for testing</a> <a class="btn quiet" href="work.html">See the results</a></p>
 
     <div class="stats">
-      <div class="stat"><b>{{REG_ENTRIES}}</b><span>serving traps documented</span></div>
-      <div class="stat"><b>{{REG_CATEGORIES}}</b><span>failure categories</span></div>
-      <div class="stat"><b>{{CONTRIBUTORS}}</b><span>outside contributors credited</span></div>
-      <div class="stat"><b>{{REG_STACKS_FIRSTHAND}}</b><span>serving stacks measured here</span></div>
+      <div class="stat"><b>1st</b><span>four-Spark DeepSeek-V4.1-Flash board, 94.9 / 100</span></div>
+      <div class="stat"><b>52</b><span>pull requests merged in other people's projects</span></div>
+      <div class="stat"><b>{{REG_ENTRIES}}</b><span>serving faults documented in a public registry</span></div>
+      <div class="stat"><b>6 + 1</b><span>DGX Sparks plus an RTX 5090 in the lab</span></div>
     </div>
-    <p class="counted-at">Registry counts are generated from <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/{{REG_TIP_FULL}}">model-serving-minefield at <code>{{REG_TIP}}</code></a>, {{REG_TIP_DATE}} — not typed into this page by hand.</p>
+    <p class="counted-at">Board: <a href="https://enntity.github.io/sparkmodelbench/">SparkModelBench</a>, 22 December 2026, <a href="work.html#oceans14-board">conditions here</a>. Merged count: <a href="https://github.com/search?q=author%3ABlackwellboy+is%3Apr+is%3Amerged+-user%3ABlackwellboy&amp;type=pullrequests">GitHub search</a>, same day. Registry count: generated from <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/{{REG_TIP_FULL}}">model-serving-minefield at <code>{{REG_TIP}}</code></a>, {{REG_TIP_DATE}}.</p>
   </div>
 
-  <section id="available">
-    <h2>Available for</h2>
-    <p class="sub">Independent testing, diagnosis and deployment work where the answer needs evidence rather than a guess.</p>
-
-    <div class="caps">
-      <div class="cap">
-        <h3>Independent claim verification</h3>
-        <p>Testing a vendor or community claim under controlled conditions, with the raw data published whichever way it lands.</p>
-        <p class="proof">Evidence: <a href="work.html#humaneval">HumanEval+ replication</a> · <a href="work.html#identity-prefix">identity-prefix study</a></p>
+  <section id="best-work">
+    <h2>Best work</h2>
+    <div class="cards">
+      <div class="card">
+        <p class="kicker">Four DGX Sparks</p>
+        <h3><a href="work.html#oceans14-board">Ocean's 14: top score on the four-Spark DeepSeek board</a></h3>
+        <p>DeepSeek-V4.1-Flash split across four Sparks: <span class="m">138.1 tok/s</span> writing code, <span class="m">15,040 tok/s</span> reading a new 32K prompt, and 24 of 24 long-context lookups. Built on Christopher Owen's spark-ds41f. This was a bench build with lossy speed settings and isn't released; <a href="work.html#oceans14-board">the conditions are here</a>.</p>
       </div>
-
-      <div class="cap">
-        <h3>Serving and deployment diagnosis</h3>
-        <p>Working out why a model looks broken when the model is fine — often a template, parser, history or serving-stack problem rather than a weights problem.</p>
-        <p class="proof">Evidence: <a href="work.html#reasoning-stripping">multi-turn reasoning-stripping</a> · <a href="tools.html">model-serving-minefield</a></p>
+      <div class="card">
+        <p class="kicker">Two DGX Sparks</p>
+        <h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12: the same model on two boxes and one cable</a></h3>
+        <p>A one-line install with a 1M-token context, on Eric's janght-cuda engine. <span class="m">112.9 tok/s</span> writing code for one user and <span class="m">174.7 tok/s</span> in total for eight.</p>
       </div>
-
-      <div class="cap">
-        <h3>Quantization verification</h3>
-        <p>Establishing whether a third-party quant actually holds: does it build and serve, what does it cost in memory, and does quality survive against the control build?</p>
-        <p class="proof">Evidence: <a href="https://github.com/Blackwellboy/laguna-s21-lab/tree/main/quant-floor">quant-floor study</a> · <a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/traps/quantization/10-quant-label-is-not-the-kernel-path.md">quant label ≠ kernel path</a></p>
+      <div class="card">
+        <p class="kicker">One RTX 5090</p>
+        <h3><a href="https://github.com/Blackwellboy/qwen4-optimus-crime">Optimus Crime: 753 tok/s from one graphics card</a></h3>
+        <p>Qwen4-35B-A3B with a 524K-token context in 32 GB. <span class="m">753</span> code and <span class="m">505</span> prose tok/s for one user, with a one-command installer for Linux and Windows. Runs on qwengine.</p>
       </div>
-
-      <div class="cap">
-        <h3>Long-duration production soaks</h3>
-        <p>Running a model inside a real agent pipeline for as long as the question needs, and reporting drift, incidents and integrity behaviour rather than a single throughput number.</p>
-        <p class="proof">Evidence: <a href="work.html#soak">12-hour production soak</a></p>
+      <div class="card">
+        <p class="kicker">Upstream engine work</p>
+        <h3><a href="engines.html">Fixes that ship in other people's engines</a></h3>
+        <p>31 pull requests merged in janght-cuda, 7 in ALDRISE and 7 in TensorFold. They cover GPU kernels, RDMA between boxes, drafting, prefix caching and API bugs.</p>
       </div>
-
-      <div class="cap">
-        <h3>Multi-node and tensor-parallel deployment</h3>
-        <p>Bringing up models across networked nodes: fabric, topology, serving configuration and the failure modes that only appear once a model spans more than one box.</p>
-        <p class="proof">Evidence: <a href="work.html#hy3">Hy3 on dual DGX Spark</a> · <a href="work.html#minimax">MiniMax-M3 on dual DGX Spark</a></p>
-      </div>
-
-      <div class="cap">
-        <h3>Eval-harness and measurement auditing</h3>
-        <p>Auditing a benchmark before trusting it: arm-level handicaps, scorer normalisation, contamination screens and harnesses that quietly score a correct answer as wrong.</p>
-        <p class="proof">Evidence: <a href="work.html#humaneval">HumanEval+ replication</a> · <a href="tools.html">Minefield evaluation checks</a></p>
+      <div class="card">
+        <p class="kicker">Public registry</p>
+        <h3><a href="https://github.com/Blackwellboy/model-serving-minefield">Model Serving Minefield</a></h3>
+        <p><span class="m">{{REG_ENTRIES}}</span> faults that make a healthy model look broken or a bad benchmark look good, with the check and the fix for each. {{CONTRIBUTORS}} outside contributors are credited, and its endpoint checker runs {{DOCTOR_CHECKS}} checks.</p>
       </div>
     </div>
+    <p class="note">These are different setups and test methods, so the numbers don't compare with each other. The linked pages give the settings.</p>
+  </section>
 
-    <h3 class="sh">A useful first pass</h3>
-    <p>If you are debugging an OpenAI-compatible endpoint, start with <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/doctor">minefield-doctor</a> and send me the report together with the number or behaviour that looks wrong. That gives us evidence before we start changing things.</p>
+  <section id="capabilities">
+    <h2>What I can do</h2>
+    <div class="tile-grid">
+      <div class="test-tile"><span>01</span><h3>Engine performance</h3><p>Profile a serving engine, find where the time goes, then change kernels, scheduling, drafting or caching and prove the gain.</p><p class="proof"><a href="engines.html#kinds">Examples</a></p></div>
+      <div class="test-tile"><span>02</span><h3>Multi-node bring-up</h3><p>Split one model over two, three or four machines with RoCE networking, and find the faults that only show up between boxes.</p><p class="proof"><a href="work.html#deployments">Deployments</a></p></div>
+      <div class="test-tile"><span>03</span><h3>Quantization</h3><p>Build mixed-precision packs, match drafters to them, and check that quality survived as well as speed.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2#quality">Quality against speed</a></p></div>
+      <div class="test-tile"><span>04</span><h3>Independent benchmarks</h3><p>Fresh prompts, matched settings, one to 128 users, prompt reading and long context, with raw data where it can be shared.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number">Qwen3.8-27B study</a></p></div>
+      <div class="test-tile"><span>05</span><h3>Soaks and stability</h3><p>Runs of ten hours and more that look for slowdowns, memory growth, heat and answers that quietly go wrong.</p><p class="proof"><a href="https://github.com/Blackwellboy/model-serving-minefield-evidence">Published soaks</a></p></div>
+      <div class="test-tile"><span>06</span><h3>Recipes people can run</h3><p>Pinned versions, checked downloads, an installer and an honest list of known limits, so others can repeat the result.</p><p class="proof"><a href="engines.html#builds">Public builds</a></p></div>
+    </div>
+  </section>
+
+  <section id="partners">
+    <h2>For hardware companies</h2>
+    <p>If you make GPUs, AI workstations, networking, storage or cooling, I can put it to work on large models and publish what it does. You get public results with the settings attached, a setup others can copy, and a clear report of anything that breaks.</p>
+    <p class="actions"><a class="btn" href="hardware.html">How it works</a></p>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p>Email or DM me on X. Include the stack you are using and the number or behaviour that looks wrong; that usually makes the first reply useful. If the finding belongs in the registry, open a <a href="https://github.com/Blackwellboy/model-serving-minefield/issues/new/choose">model-serving-minefield issue</a> so the evidence and credit stay public.</p>
+    <p>For hardware, email me or send a DM on X with what you have in mind. For a serving fault, open a <a href="https://github.com/Blackwellboy/model-serving-minefield/issues/new/choose">Minefield issue</a> so the evidence and credit stay public.</p>
 
     <div class="links" style="margin-top:var(--s5)">
-      <a href="mailto:info@unsaltedbutter.ai">Email <span class="host">info@unsaltedbutter.ai</span></a>
+      <a href="mailto:info@unsaltedbutter.ai?subject=Hardware%20for%20testing">Email <span class="host">info@unsaltedbutter.ai</span></a>
       <a href="https://x.com/Blackwellboy">X <span class="host">@Blackwellboy</span></a>
       <a href="https://github.com/Blackwellboy">GitHub <span class="host">@Blackwellboy</span></a>
-      <a href="https://github.com/Blackwellboy/model-serving-minefield">model-serving-minefield</a>
-      <a href="https://github.com/Blackwellboy/laguna-s21-lab">laguna-s21-lab</a>
+      <a href="https://huggingface.co/BlackwellBoy">Hugging Face <span class="host">BlackwellBoy</span></a>
       <a href="https://github.com/sponsors/Blackwellboy">GitHub Sponsors</a>
       <a href="https://buymeacoffee.com/blackwellboy">Buy Me a Coffee</a>
     </div>
@@ -126,7 +130,7 @@
 </main>
 
 <footer>
-  <p>Live repository facts are generated from source. Fixed-run measurements keep the exact conditions that produced them.</p>
+  <p>Measured numbers keep the conditions that produced them. Registry counts are generated from source.</p>
   <p>If something here does not check out, open an issue and it gets corrected in place, with a date.</p>
 </footer>
 
