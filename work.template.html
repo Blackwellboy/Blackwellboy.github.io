@@ -63,8 +63,8 @@
     <div class="featured-grid">
       <article class="card featured" id="oceans14-board">
         <div class="model-top"><span class="badge">4× DGX Spark</span><span class="model-size">DeepSeek-V4.1-Flash</span></div>
-        <h3><a href="https://github.com/Enntity/sparkmodelbench/pull/160">Ocean's 14: 1st on the four-Spark DeepSeek board</a></h3>
-        <p>SparkModelBench scores speed, quality tasks, long-context lookups and several users at once. This run scored <span class="m">94.9</span> of 100; the next entry had 94.4 when I checked on 22 December 2026.</p>
+        <h3><a href="https://github.com/Enntity/sparkmodelbench/pull/160">Ocean's 14: 1st on the four-Spark DeepSeek board on 22 December</a></h3>
+        <p>SparkModelBench scores speed, quality tasks, long-context lookups and several users at once. This run scored <span class="m">94.9</span> of 100; the next entry had 94.4 when I checked on 22 December 2026. On 25 December the build is 3rd of 11 with 94.6.</p>
         <div class="receipt"><span><b>Writing, one user</b> 138.1 code · 87.8 prose tok/s</span><span><b>Reading a new prompt</b> 15,040 tok/s at 32K</span><span><b>Eight users</b> 315.7 tok/s in total</span><span><b>Quality</b> 10 of 12 tasks · 24 of 24 lookups</span></div>
         <details class="evidence"><summary>Conditions</summary><p class="cond">One full run of a bench build that is not released, so others can't repeat it yet. Built on christopherowen/spark-ds41f 1221 with a fine-tune of the 1214 weights and lossy expert trims while writing, so the board does not mark it Native. An identical repeat run scored lower because of one wrong read in the short-text scoring; the cause is not known yet. The public Ocean's 14 build uses a different engine and has its own, lower, writing speeds.</p></details>
       </article>
@@ -73,7 +73,7 @@
         <div class="model-top"><span class="badge">4× DGX Spark</span><span class="model-size">Public build</span></div>
         <h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">Ocean's 14: a lost-detail bug in long chats, fixed</a></h3>
         <p>On Robert Aldridge's ALDRISE engine I found that long prompts could lose a detail, because a late layer reused the wrong list. With the fix, a hidden code was found in <span class="m">200 of 200</span> tries on the same 20 long texts, up from 172.</p>
-        <div class="receipt"><span><b>Writing, one user</b> 111.5 code · 67.3 prose tok/s</span><span><b>Eight users</b> 289.5 code tok/s in total</span><span><b>Texts tested</b> 130K to 260K tokens</span><span><b>Install</b> one line, from source</span></div>
+        <div class="receipt"><span><b>Writing, one user</b> 113.5 code · 70.1 prose tok/s</span><span><b>Eight users</b> 274.5 code tok/s in total</span><span><b>Texts tested</b> 130K to 260K tokens</span><span><b>Install</b> one line, from source</span></div>
       </article>
 
       <article class="card featured" id="oceans12">
