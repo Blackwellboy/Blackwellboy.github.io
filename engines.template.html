@@ -46,7 +46,7 @@
   <header class="page-head">
     <p class="eyebrow">Blackwellboy / Engines</p>
     <h1>I design and build the software between the model and the GPU.</h1>
-    <p class="lede">I work out where an inference engine loses time, design something better, build it and prove it with a measurement. As of 22 December 2026, 52 of my pull requests are merged across seven outside projects.</p>
+    <p class="lede">I work out where an inference engine loses time, design something better, build it and prove it with a measurement. As of 27 December 2026, 248 of my pull requests are merged in other people's projects.</p>
   </header>
 
   <nav class="section-jump" aria-label="Engine sections">
@@ -76,12 +76,14 @@
     <div class="table-wrap stack"><table>
       <thead><tr><th>Project</th><th>Merged</th><th>What it covers</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://github.com/jjang-ai/janght-cuda">janght-cuda</a><br><small>DeepSeek on Spark and RTX PRO</small></td><td class="n">31</td><td>Kernels, drafting, RDMA control messages, splitting prompt reading over two Sparks, a mock engine so tests run without a GPU</td></tr>
+        <tr><td><a href="https://github.com/jjang-ai/janght-cuda">janght-cuda</a><br><small>DeepSeek on Spark and RTX PRO</small></td><td class="n">190</td><td>Kernels, drafting, RDMA control messages, splitting prompt reading over two Sparks, a mock engine so tests run without a GPU</td></tr>
+        <tr><td><a href="https://github.com/jjang-ai/jangq">jangq</a><br><small>Quantization tool</small></td><td class="n">31</td><td>Fixes to the tool that makes the model packs for janght-cuda</td></tr>
         <tr><td><a href="https://github.com/Aldrise/aldrise-qwen4-spark">ALDRISE</a><br><small>Qwen4 on Spark</small></td><td class="n">7</td><td>Prefix cache, OpenAI API behaviour, bursts of many users, startup errors. An eighth change, <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/35">PR 35</a>, was built into the engine with credit</td></tr>
         <tr><td><a href="https://github.com/bertholomus/TensorFold">TensorFold</a><br><small>DeepSeek on several Sparks</small></td><td class="n">7</td><td>Short requests during long prompts, RDMA timeouts, reading tables ahead, a memory leak, tool-call streaming</td></tr>
         <tr><td><a href="https://github.com/vcruz305/vllm-exl3">vllm-exl3</a> and its DeepSeek recipe</td><td class="n">3</td><td>Mixed-precision expert loading, safe loading on shared-memory machines, a four-Spark path</td></tr>
         <tr><td><a href="https://github.com/TheTom/offlabel">offlabel</a></td><td class="n">3</td><td>Test probes for thinking models, and a correction to my own soak figures</td></tr>
-        <tr><td><a href="https://github.com/Enntity/sparkmodelbench">SparkModelBench</a></td><td class="n">1</td><td>The Ocean's 14 four-Spark result</td></tr>
+        <tr><td><a href="https://github.com/Enntity/sparkmodelbench">SparkModelBench</a></td><td class="n">3</td><td>The Ocean's 14 and Ocean's 12 results</td></tr>
+        <tr><td><a href="https://github.com/OnlyTerp/TerpPilot">TerpPilot</a></td><td class="n">4</td><td>Fixes to a voice assistant</td></tr>
       </tbody>
     </table></div>
     <p class="note">I also filed <a href="https://github.com/REXL3/REXL3/issues?q=author%3ABlackwellboy">29 reports on REXL3</a>, and have a <a href="https://github.com/vllm-project/vllm/pull/55692">sparse-attention bounds fix</a> open on vLLM.</p>
