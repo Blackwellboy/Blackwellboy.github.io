@@ -56,6 +56,8 @@ Usage:
     python3 build.py --registry ... --check    # verify index.html is current
 """
 import argparse
+import datetime
+import json
 import os
 import re
 import subprocess
@@ -263,8 +265,44 @@ TOKENS = {
 }
 
 
-def render(reg, template):
-    values, problems = {}, []
+# --- stats.json: merged pull requests and board places (refresh_stats.py) ----
+
+def _ordinal(n):
+    return "%d%s" % (n, "th" if 10 <= n % 100 <= 20
+                     else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
+
+
+def stats_values():
+    s = json.loads(read(os.path.join(HERE, "stats.json")))
+    d = datetime.date.fromisoformat(s["date"])
+    out = {"STATS_DATE": "%d %s" % (d.day, d.strftime("%B %Y"))}
+    for k, n in s["prs"].items():
+        out["PR_" + k] = str(n)
+    out["PR_JANG_ALL"] = str(sum(s["prs"][k] for k in ("BLOODENGINE", "JANGHT", "JANGQ")))
+    for k, n in zip(("ONE", "TWO", "FOUR"), "124"):
+        b = s["board"]["BOARD_" + n]
+        out["BOARD_%s_PLACE" % k] = "%s of %d" % (_ordinal(b["place"]), b["of"])
+        out["BOARD_%s_SCORE" % k] = "%.1f" % b["score"]
+    return out
+
+
+# --- shared navigation and footer, so a change is made in one place ---------
+
+NAV = [("work.html", "Work"), ("engines.html", "Engines"), ("models.html", "Models"),
+       ("tools.html", "Tools"), ("about.html", "About")]
+
+
+def nav_html(page):
+    links = "\n".join('      <a href="%s"%s>%s</a>' % (
+        h, ' aria-current="page"' if h == page else "", t) for h, t in NAV)
+    return read(os.path.join(HERE, "partials", "nav.html")).replace("{{NAV_LINKS}}", links).rstrip()
+
+
+def render(reg, template, page):
+    template = (template.replace("{{NAV}}", nav_html(page))
+                .replace("{{HEAD}}", read(os.path.join(HERE, "partials", "head.html")).rstrip())
+                .replace("{{FOOTER}}", read(os.path.join(HERE, "partials", "footer.html")).rstrip()))
+    values, problems = stats_values(), []
     for name, fn in TOKENS.items():
         try:
             v = fn(reg)
@@ -334,7 +372,8 @@ def main():
             print("lint, not fatal:")
             print("\n".join(warnings) + "\n")
 
-        out, values, unused = render(args.registry, template)
+        out, values, unused = render(args.registry, template,
+                                     os.path.basename(out_path))
 
         print("derived from %s at %s:" % (os.path.basename(os.path.abspath(args.registry)),
                                           values["REG_TIP"]))

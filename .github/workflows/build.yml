@@ -101,6 +101,14 @@ jobs:
             exit 1
           fi
 
+      # Merged pull request counts and benchmark places. Runs the lookups once a
+      # day at most, and keeps the last dated numbers if a source is down.
+      - name: Refresh stats.json
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 refresh_stats.py
+
       - name: Render pages from templates and the registry tree
         if: github.event_name != 'pull_request'
         run: python3 build.py --registry "${{ runner.temp }}/registry" --all
@@ -108,9 +116,9 @@ jobs:
       - name: Commit only if rendered bytes actually changed
         if: github.event_name != 'pull_request'
         run: |
-          CHANGED_HTML="$(git status --porcelain -- '*.html' | awk '{print $2}')"
+          CHANGED_HTML="$(git status --porcelain -- '*.html' stats.json | awk '{print $2}')"
           if [ -z "$CHANGED_HTML" ]; then
-            echo "All generated pages already match the registry; nothing to commit."
+            echo "All generated pages already match their sources; nothing to commit."
             exit 0
           fi
           REG_TIP="$(git -C "${{ runner.temp }}/registry" rev-parse --short HEAD)"
