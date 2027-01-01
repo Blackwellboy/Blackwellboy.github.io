@@ -9,10 +9,10 @@ Live: https://blackwellboy.github.io/
 
 The site is deliberately a curated public layer over the GitHub repos rather than a copy of them.
 
-- `index.html` — Home: wordmark, positioning, best work, capabilities, contact
+- `index.html` — Home: role, BloodEngine, open-source work, selected builds, expertise, contact
 - `hardware.html` — for hardware companies: what gets measured, what they get, ground rules, how to start
-- `engines.html` — merged upstream engine work, public builds and credit
-- `work.html` — strongest deployments, failure files, selected research, reproduction links
+- `engines.html` — BloodEngine, the JANG stack, merged work, public builds and credit
+- `work.html` — projects, benchmark standings, strongest deployments, failure files, selected research, reproduction links
 - `models.html` — model wall, with evidence-depth labels: deployment, campaign, targeted test, control
 - `tools.html` — diagnosis workflow, Minefield tools, playbooks, deployment references and integrity
 - `about.html` — rack-to-runtime background, test taxonomy, hardware/runtimes, external uptake
@@ -35,22 +35,13 @@ The website tells the story; GitHub holds the receipts.
 
 ## Design rules
 
-The front-page visual identity is deliberate. `site.css` keeps the existing dark palette, typography, sodium measurement accent, neon section headings, card chrome and wordmark treatment.
+One typeface (Hanken Grotesk, self-hosted in `fonts/`), one accent colour, generous spacing. Everything is in `site.css`.
 
-Do not casually:
-
-- change the colour tokens or font stack;
-- replace/restyle the front-page wordmark image;
-- spend the sodium accent on decorative UI;
-- hide primary navigation behind an invisible horizontal scroller;
-- turn the site into generic marketing cards or a GitHub README mirror.
-
-Keep these front-page assets and the current `img.plate` / `srcset` / `sizes` arrangement intact:
-
-- `blackwellboy-1400.jpg`
-- `blackwellboy-900.jpg`
-- `blackwellboy-600.jpg`
-- `blackwellboy.jpg` (Open Graph / social image)
+- Plain, professional wording. Short headings that say what the section holds; no slogans.
+- The accent is for the main button, the role line and small labels.
+- Keep `--ground` at `#07080b`: the GPU frames and `rig.js` blend into that exact colour.
+- The navigation, footer and shared head tags live in `partials/` and are filled in by `build.py`.
+- `blackwellboy.jpg` is the social image and `blackwellboy-1400.jpg` is used by the GitHub profile, so keep both.
 
 ## Build
 
@@ -60,6 +51,8 @@ Registry-derived tokens (`{{REG_*}}`, contributor counts, doctor checks, etc.) a
 python3 build.py --registry /path/to/model-serving-minefield --all
 python3 build.py --registry /path/to/model-serving-minefield --all --check
 ```
+
+Merged pull request counts (`{{PR_*}}`) and SparkModelBench places (`{{BOARD_*}}`) come from `stats.json`. CI runs `refresh_stats.py` on `main`, which updates that file once a day from GitHub search and the board's public data. If a source is down, the last numbers stay, with their date. Never type these numbers into a template.
 
 On pull requests, CI checks that every generated page matches a fresh render. On `main`, the workflow renders all pages and commits only when the rendered bytes change. Edit templates, not generated files.
 

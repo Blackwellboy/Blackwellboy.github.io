@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tools — Blackwellboy</title>
+<title>Tools | Blackwellboy</title>
 <meta name="description" content="Blackwellboy tools for model-serving diagnosis, endpoint preflight, prompt/template forensics, reproduction and research integrity.">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blackwellboy">
-<meta property="og:title" content="Tools — Blackwellboy">
+<meta property="og:title" content="Tools | Blackwellboy">
 <meta property="og:description" content="A practical model-serving toolbox: diagnose the endpoint, inspect the prompt path, reproduce the lane and verify the claim.">
 <meta property="og:url" content="https://blackwellboy.github.io/tools.html">
 <meta property="og:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
@@ -17,41 +17,25 @@
 <meta property="og:image:alt" content="Blackwellboy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Blackwellboy">
-<meta name="twitter:title" content="Tools — Blackwellboy">
+<meta name="twitter:title" content="Tools | Blackwellboy">
 <meta name="twitter:description" content="Diagnose, reproduce and verify model-serving failures before blaming the model.">
 <meta name="twitter:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
 <link rel="canonical" href="https://blackwellboy.github.io/tools.html">
-<link rel="stylesheet" href="site.css">
+{{HEAD}}
 </head>
 <body>
 
-<nav class="nav" aria-label="Primary">
-  <div class="nav-in">
-    <a href="index.html" class="brand">BLACKWELLBOY</a>
-    <div class="nav-links">
-      <a href="work.html">Work</a>
-      <a href="engines.html">Engines</a>
-      <a href="models.html">Models</a>
-      <a href="tools.html" aria-current="page">Tools</a>
-      <a href="about.html">About</a>
-      <a href="corrections.html">Corrections</a>
-      <a href="hardware.html" class="cta">Send hardware</a>
-      <a href="https://github.com/Blackwellboy" class="ext">GitHub</a>
-      <a href="https://x.com/Blackwellboy" class="ext x-link">X</a>
-    </div>
-  </div>
-</nav>
+{{NAV}}
 
-<main>
+<main id="main">
   <header class="page-head">
-    <p class="eyebrow">Blackwellboy / Tools</p>
-    <h1>Checks to run before blaming the model.</h1>
-    <p class="lede">The toolbox follows the order I actually debug in: establish whether the endpoint is sane, inspect what the model received, check the stack-specific traps, then reproduce the lane before changing bigger things.</p>
+    <h1>Diagnostic tools</h1>
+    <p class="lede">Open tools for finding out whether a problem is in the model, the prompt, the serving software or the benchmark.</p>
   </header>
 
   <section id="workflow">
     <h2>Start with this path</h2>
-    <p class="sub">Four steps that turn “the model looks wrong” into a falsifiable problem.</p>
+    <p class="sub">Four steps, in order, when a model's answers look wrong.</p>
     <div class="workflow">
       <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/doctor"><span>01</span><b>Run Doctor</b><small>Fast read-only endpoint preflight</small></a>
       <a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/checks/preflight_template.py"><span>02</span><b>Render the prompt</b><small>See what reaches the model at turn N</small></a>
@@ -147,10 +131,7 @@
   </section>
 </main>
 
-<footer>
-  <p>Use the smallest tool that can falsify your current explanation. A clean endpoint preflight does not prove the whole serving stack is clean.</p>
-  <p>If something here does not check out, open an issue and it gets corrected in place, with a date.</p>
-</footer>
+{{FOOTER}}
 
 </body>
 </html>

@@ -21,32 +21,31 @@
 <meta name="twitter:description" content="Independent testing of AI hardware with large open models: what gets measured, what gets published and how to start.">
 <meta name="twitter:image" content="https://blackwellboy.github.io/blackwellboy.jpg">
 <link rel="canonical" href="https://blackwellboy.github.io/hardware.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Primary">
   <div class="nav-in">
-    <a href="index.html" class="brand">BLACKWELLBOY</a>
+    <a href="index.html" class="brand">Blackwellboy</a>
     <div class="nav-links">
       <a href="work.html">Work</a>
       <a href="engines.html">Engines</a>
       <a href="models.html">Models</a>
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
-      <a href="corrections.html">Corrections</a>
-      <a href="hardware.html" class="cta" aria-current="page">Send hardware</a>
-      <a href="https://github.com/Blackwellboy" class="ext">GitHub</a>
-      <a href="https://x.com/Blackwellboy" class="ext x-link">X</a>
     </div>
+    <a href="index.html#contact" class="cta">Contact</a>
   </div>
 </nav>
 
-<main>
+<main id="main">
   <header class="page-head">
-    <p class="eyebrow">Blackwellboy / Hardware partners</p>
-    <h1>Send me hardware. I'll show people what it really does.</h1>
-    <p class="lede">I run large open models on it, tune the engine for it, and publish the numbers with the settings that produced them. When something breaks, I find out why, and I send the fix upstream where I can.</p>
+    <h1>Independent hardware testing</h1>
+    <p class="lede">I run large open models on your hardware, tune the engine for it, and publish the results with their settings. When something breaks, I find the cause and send the fix upstream where I can.</p>
     <p class="actions"><a class="btn" href="mailto:info@unsaltedbutter.ai?subject=Hardware%20for%20testing">Email me</a> <a class="btn quiet" href="https://x.com/Blackwellboy">DM on X</a></p>
   </header>
 
@@ -62,10 +61,10 @@
   </section>
 
   <section id="good-fit">
-    <h2>What I'd like to test</h2>
+    <h2>Hardware I test</h2>
     <p class="sub">I'm looking for hardware sent to me to review, test and keep using as engines and models change. I'm not looking for loans.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Hardware</th><th>What I'd find out</th></tr></thead>
+      <thead><tr><th>Hardware</th><th>What it shows</th></tr></thead>
       <tbody>
         <tr><td>GPUs and accelerators</td><td>Speed per user and in total, which precision formats really pay off, how much context fits</td></tr>
         <tr><td>AI workstations and small servers</td><td>Which models fit, sustained speed under load, heat and clocks over long runs</td></tr>
@@ -81,7 +80,7 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Test</th><th>How</th></tr></thead>
       <tbody>
-        <tr><td>Writing speed</td><td>Code, prose and chat, with a fresh prompt each time so caching can't flatter the result</td></tr>
+        <tr><td>Writing speed</td><td>Code, prose and chat, with a fresh prompt each time so caching doesn't affect the result</td></tr>
         <tr><td>Many users</td><td>Total and per-user speed as users are added, until it stops scaling</td></tr>
         <tr><td>Prompt reading</td><td>Short prompts up to the longest context that fits, first read and repeat read</td></tr>
         <tr><td>Quality</td><td>Maths, knowledge, code and tool-call checks, so a faster setup can't hide a worse one</td></tr>
@@ -96,22 +95,22 @@
     <h2>Ground rules</h2>
     <p class="sub">These protect your product as much as my readers.</p>
     <ul class="plain">
-      <li><b>I publish what I measure.</b> Good or bad, with the settings. Nobody buys a result.</li>
+      <li><b>I publish what I measure.</b> Good or bad, with the settings. Results can't be bought.</li>
       <li><b>You see it first.</b> I send you the findings before they go up, so you can correct a fact or suggest a better setting. The conclusions stay mine.</li>
       <li><b>Support is disclosed.</b> Every write-up says who sent the hardware and that I didn't pay for it.</li>
-      <li><b>Mistakes get fixed in public.</b> There is a <a href="corrections.html">corrections page</a>, and it has entries.</li>
+      <li><b>Mistakes get fixed in public.</b> See the <a href="corrections.html">corrections page</a>.</li>
     </ul>
   </section>
 
   <section id="background">
     <h2>Data-centre experience</h2>
-    <p>I have experience with NVL72 racks, and on B200 and B300-class GPU systems my hands-on work covers racking, cabling, fibre splicing, commissioning and maintenance. Your hardware goes to someone who knows how to install it.</p>
+    <p>I have experience with NVL72 racks, and on B200 and B300-class GPU systems my hands-on work covers racking, cabling, fibre splicing, commissioning and maintenance.</p>
   </section>
 
   <section id="proof">
-    <h2>Examples to check</h2>
+    <h2>Examples</h2>
     <div class="repo-strip">
-      <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be"><b>A full public build</b><span>Speed, quality, rivals who are ahead, and an install</span></a>
+      <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be"><b>A full public build</b><span>Speed, quality, comparisons and an installer</span></a>
       <a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number"><b>A hardware and engine study</b><span>One model on an RTX 5090 and three Sparks</span></a>
       <a href="https://github.com/Blackwellboy/MiniMax-M3-2x-DGX-Spark-stock-driver"><b>A driver problem, solved</b><span>428B model on two Sparks with the stock driver</span></a>
       <a href="https://github.com/Blackwellboy/minicpm-v47-35b-rtx5090"><b>A vision model on one card</b><span>Three formats, same tests, raw rows published</span></a>
@@ -130,8 +129,29 @@
 </main>
 
 <footer>
-  <p>Measured numbers keep the conditions that produced them. Registry counts are generated from source.</p>
-  <p>If something here does not check out, open an issue and it gets corrected in place, with a date.</p>
+  <div class="foot-in">
+    <div>
+      <p class="foot-brand">Blackwellboy</p>
+      <p>Co-founder of BloodEngine. AI inference engines, GPU kernels and quantization.</p>
+    </div>
+    <nav aria-label="Site">
+      <a href="work.html">Work</a>
+      <a href="engines.html">Engines</a>
+      <a href="models.html">Models</a>
+      <a href="tools.html">Tools</a>
+      <a href="about.html">About</a>
+      <a href="hardware.html">Hardware testing</a>
+      <a href="corrections.html">Corrections</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/Blackwellboy">GitHub</a>
+      <a href="https://huggingface.co/BlackwellBoy">Hugging Face</a>
+      <a href="https://x.com/Blackwellboy">X</a>
+      <a href="https://github.com/sponsors/Blackwellboy">GitHub Sponsors</a>
+      <a href="https://buymeacoffee.com/blackwellboy">Buy Me a Coffee</a>
+    </nav>
+  </div>
+  <p class="foot-note">Measurements keep the conditions that produced them. Found a mistake? <a href="https://github.com/Blackwellboy/blackwellboy.github.io/issues">Open an issue</a> and it will be corrected with a date.</p>
 </footer>
 
 </body>
