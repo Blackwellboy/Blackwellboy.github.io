@@ -38,12 +38,16 @@
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
     </div>
-    <a href="index.html#contact" class="cta">Contact</a>
+    <div class="nav-act">
+      <a href="support.html" class="cta give">Support</a>
+      <a href="index.html#contact" class="cta">Contact</a>
+    </div>
   </div>
 </nav>
 
 <main id="main">
-  <header class="page-head">
+  <header class="page-head art">
+    <img src="heads/hardware.webp" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
     <h1>Independent hardware testing</h1>
     <p class="lede">I run large open models on your hardware, tune the engine for it, and publish the results with their settings. When something breaks, I find the cause and send the fix upstream where I can.</p>
     <p class="actions"><a class="btn" href="mailto:info@unsaltedbutter.ai?subject=Hardware%20for%20testing">Email me</a> <a class="btn quiet" href="https://x.com/Blackwellboy">DM on X</a></p>
@@ -102,6 +106,18 @@
     </ul>
   </section>
 
+  <section id="platforms">
+    <h2>Hardware I work with</h2>
+    <div class="platforms">
+      <div><b>DGX Spark</b><span>Single machines and multi-node clusters over RoCE</span></div>
+      <div><b>RTX 5090</b><span>Fast single-card builds in 32 GB</span></div>
+      <div><b>RTX 3090</b><span>Consumer cards for local AI</span></div>
+      <div><b>Apple Silicon</b><span>MLX and Metal</span></div>
+      <div><b>B200 and B300</b><span>Hands-on installation, fibre, commissioning and maintenance</span></div>
+      <div><b>NVL72</b><span>Experience with rack-scale systems</span></div>
+    </div>
+  </section>
+
   <section id="background">
     <h2>Data-centre experience</h2>
     <p>I have experience with NVL72 racks, and on B200 and B300-class GPU systems my hands-on work covers racking, cabling, fibre splicing, commissioning and maintenance.</p>
@@ -111,8 +127,8 @@
     <h2>Examples</h2>
     <div class="repo-strip">
       <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be"><b>A full public build</b><span>Speed, quality, comparisons and an installer</span></a>
-      <a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number"><b>A hardware and engine study</b><span>One model on an RTX 5090 and three Sparks</span></a>
-      <a href="https://github.com/Blackwellboy/MiniMax-M3-2x-DGX-Spark-stock-driver"><b>A driver problem, solved</b><span>428B model on two Sparks with the stock driver</span></a>
+      <a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number"><b>A hardware and engine study</b><span>One model across RTX 5090 and DGX Spark</span></a>
+      <a href="https://github.com/Blackwellboy/MiniMax-M3-2x-DGX-Spark-stock-driver"><b>A driver problem, solved</b><span>A 428B model on DGX Spark with the stock driver</span></a>
       <a href="https://github.com/Blackwellboy/minicpm-v47-35b-rtx5090"><b>A vision model on one card</b><span>Three formats, same tests, raw rows published</span></a>
     </div>
   </section>
@@ -125,6 +141,7 @@
       <li>We agree the plan and the dates, and you ship it to me.</li>
       <li>I test it, send you the findings, then publish.</li>
     </ol>
+    <p class="note">Not a manufacturer? You can still <a href="support.html">support the open-source work</a>.</p>
   </section>
 </main>
 
@@ -140,6 +157,7 @@
       <a href="models.html">Models</a>
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
+      <a href="support.html">Support</a>
       <a href="hardware.html">Hardware testing</a>
       <a href="corrections.html">Corrections</a>
     </nav>

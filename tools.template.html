@@ -28,7 +28,8 @@
 {{NAV}}
 
 <main id="main">
-  <header class="page-head">
+  <header class="page-head art">
+    <img src="heads/tools.webp" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
     <h1>Diagnostic tools</h1>
     <p class="lede">Open tools for finding out whether a problem is in the model, the prompt, the serving software or the benchmark.</p>
   </header>
@@ -36,6 +37,17 @@
   <section id="workflow">
     <h2>Start with this path</h2>
     <p class="sub">Four steps, in order, when a model's answers look wrong.</p>
+    <div class="term" role="group" aria-label="Running minefield-doctor">
+      <p class="term-bar">minefield-doctor</p>
+      <pre><code><span>$</span> curl -sO https://raw.githubusercontent.com/Blackwellboy/model-serving-minefield/main/doctor/minefield_doctor.py
+<span>$</span> python3 minefield_doctor.py --base-url http://localhost:8000/v1</code></pre>
+      <dl>
+        <div><dt>Problems</dt><dd>A fault was seen, with the fix</dd></div>
+        <div><dt>Checked and clean</dt><dd>The check ran and the fault isn't there</dd></div>
+        <div><dt>Inconclusive</dt><dd>It ran, but the result could mean several things</dd></div>
+        <div><dt>Could not check</dt><dd>Something the check needs was missing</dd></div>
+      </dl>
+    </div>
     <div class="workflow">
       <a href="https://github.com/Blackwellboy/model-serving-minefield/tree/main/doctor"><span>01</span><b>Run Doctor</b><small>Fast read-only endpoint preflight</small></a>
       <a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/checks/preflight_template.py"><span>02</span><b>Render the prompt</b><small>See what reaches the model at turn N</small></a>
@@ -98,7 +110,7 @@
       <div class="card">
         <p class="kicker">Deployment recipes</p>
         <h3><a href="work.html#reproduce">Large-model bring-up repos</a></h3>
-        <p>Kimi K3 on SparkInfer, Hy3-295B on dual Spark, MiniMax-M3 on the stock driver, plus the Laguna lab. These are the public runnable surfaces behind the deployment cards on <a href="work.html">Work</a>.</p>
+        <p>Kimi K3 on SparkInfer, Hy3-295B on DGX Spark, MiniMax-M3 on the stock driver, plus the Laguna lab. These are the public runnable surfaces behind the deployment cards on <a href="work.html">Work</a>.</p>
       </div>
       <div class="card">
         <p class="kicker">Worked example</p>

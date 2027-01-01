@@ -38,12 +38,16 @@
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
     </div>
-    <a href="index.html#contact" class="cta">Contact</a>
+    <div class="nav-act">
+      <a href="support.html" class="cta give">Support</a>
+      <a href="index.html#contact" class="cta">Contact</a>
+    </div>
   </div>
 </nav>
 
 <main id="main">
-  <header class="page-head">
+  <header class="page-head art">
+    <img src="heads/models.webp" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
     <h1>Models tested</h1>
     <p class="lede">The main models I have deployed or tested, labelled by how deep the public evidence goes: full deployment, full campaign, targeted test or control.</p>
   </header>
@@ -56,22 +60,22 @@
       <article class="model-card" id="deepseek-v41">
         <div class="model-top"><span class="badge">Full deployment</span><span class="model-size">763B MoE</span></div>
         <h3>DeepSeek-V4.1-Flash</h3>
-        <p>My main model since October. The 1017 version ran on two Sparks as BLACKFOLD until 21 December; the 1214 version runs on one, two and four Sparks as Ocean's 11, 12 and 14, across four different engines.</p>
+        <p>My main model since October. The 1017 version ran as BLACKFOLD until 21 December. The 1214 version runs as Ocean's 11, 12 and 14, each sized for a different setup, across four different engines.</p>
         <div class="receipt">
-          <span><b>Hardware</b> 1×, 2× and 4× DGX Spark</span>
+          <span><b>Hardware</b> DGX Spark, single and multi-node</span>
           <span><b>Engines</b> TensorFold · janght-cuda · ALDRISE · spark-ds41f</span>
           <span><b>Focus</b> kernels · drafting · RoCE · long context</span>
-          <span><b>SparkModelBench</b> one Spark 1st of 3 · two 3rd of 9 · four 6th of 15 (1 January 2027)</span>
+          <span><b>SparkModelBench</b> <a href="work.html#standings">current standings</a></span>
         </div>
-        <p class="evidence-links"><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">four Sparks</a> · <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">two Sparks</a> · <a href="https://github.com/Blackwellboy/dsv41-1214-oceans11-be">one Spark</a> · <a href="https://github.com/Blackwellboy/DeepSeek-V4.1-Flash-1017-BLACKFOLD-TP2">1017</a> · <a href="work.html#oceans14-board">board conditions</a></p>
+        <p class="evidence-links"><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">Ocean's 14</a> · <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12</a> · <a href="https://github.com/Blackwellboy/dsv41-1214-oceans11-be">Ocean's 11</a> · <a href="https://github.com/Blackwellboy/DeepSeek-V4.1-Flash-1017-BLACKFOLD-TP2">1017</a> · <a href="work.html#oceans14-board">board conditions</a></p>
       </article>
 
       <article class="model-card" id="ling33">
         <div class="model-top"><span class="badge">Full deployment</span><span class="model-size">561B MoE</span></div>
         <h3>Ling-3.3-flash</h3>
-        <p>A 561-billion-parameter model on one DGX Spark, with a public installer. Long-text recall was tested up to 900K tokens.</p>
+        <p>A 561-billion-parameter model on a desktop DGX Spark, with a public installer. Long-text recall was tested up to 900K tokens.</p>
         <div class="receipt">
-          <span><b>Hardware</b> 1× DGX Spark</span>
+          <span><b>Hardware</b> DGX Spark</span>
           <span><b>Engine</b> janght-cuda</span>
           <span><b>Focus</b> drafting · 3-bit attention · long context</span>
           <span><b>Measured</b> 52.9 code · 35.3 prose tok/s</span>
@@ -82,22 +86,22 @@
       <article class="model-card" id="qwen4">
         <div class="model-top"><span class="badge">Full deployment</span><span class="model-size">35B MoE</span></div>
         <h3>Qwen4-35B-A3B</h3>
-        <p>Seven public builds, from one graphics card to two Sparks. I made the quantized packs, trained a matched drafter and compared the engines on the same prompts.</p>
+        <p>Seven public builds, for RTX 5090 and DGX Spark. I made the quantized packs, trained a matched drafter and compared the engines on the same prompts.</p>
         <div class="receipt">
-          <span><b>Hardware</b> RTX 5090 · 1× and 2× DGX Spark</span>
+          <span><b>Hardware</b> RTX 5090 · DGX Spark</span>
           <span><b>Engines</b> qwengine · Basalt · ALDRISE · Hibana · vLLM</span>
           <span><b>Formats</b> NVFP4 · GPTQ · QTIP</span>
           <span><b>Measured</b> 1 to 128 users, prompts up to 495K tokens</span>
         </div>
-        <p class="evidence-links"><a href="engines.html#builds">builds</a> · <a href="work.html#qwen4-tp2">two-Spark study</a></p>
+        <p class="evidence-links"><a href="engines.html#builds">builds</a> · <a href="work.html#qwen4-tp2">multi-node study</a></p>
       </article>
 
       <article class="model-card" id="kimi-k3">
         <div class="model-top"><span class="badge">Deployment recipe</span><span class="model-size">~330 GB GGUF</span></div>
         <h3>Kimi K3 Neuron</h3>
-        <p>Multi-Spark bring-up of the Neuron IQ1_S GGUF with SparkInfer. The public recipe documents working TP3 and TP4 paths, rank-local NVMe loading, NCCL fabric behaviour and the geometry behind the 3-Spark <span class="m">512/512/512</span> FFN split.</p>
+        <p>Multi-node bring-up of the Neuron IQ1_S GGUF with SparkInfer. The public recipe documents working TP3 and TP4 paths, rank-local NVMe loading, NCCL fabric behaviour and the geometry behind the TP3 <span class="m">512/512/512</span> FFN split.</p>
         <div class="receipt">
-          <span><b>Hardware</b> 3–4× DGX Spark</span>
+          <span><b>Hardware</b> DGX Spark, multi-node</span>
           <span><b>Runtime</b> SparkInfer</span>
           <span><b>Focus</b> TP · GGUF · NCCL · serving</span>
           <span><b>Public state</b> working e2e recipe snapshot</span>
@@ -108,9 +112,9 @@
       <article class="model-card" id="minimax-m3">
         <div class="model-top"><span class="badge">Full deployment</span><span class="model-size">428B</span></div>
         <h3>MiniMax-M3</h3>
-        <p>Full 428B model on two stock-driver DGX Sparks. The public lane work separates the b12x first-token failure from the KVarN paths that actually run, and measures code, structured, prose and deep-context behaviour rather than reporting one speed number.</p>
+        <p>Full 428B model on DGX Spark with the stock driver. The public lane work separates the b12x first-token failure from the KVarN paths that actually run, and measures code, structured, prose and deep-context behaviour rather than reporting one speed number.</p>
         <div class="receipt">
-          <span><b>Hardware</b> 2× DGX Spark</span>
+          <span><b>Hardware</b> DGX Spark, multi-node</span>
           <span><b>Runtime</b> vLLM-derived</span>
           <span><b>Format</b> W4A16 GPTQ + KVarN</span>
           <span><b>Measured</b> 34.0 code · 41.1 structured · 25.5 prose tok/s</span>
@@ -121,9 +125,9 @@
       <article class="model-card" id="hy3-model">
         <div class="model-top"><span class="badge">Full deployment</span><span class="model-size">295B MoE</span></div>
         <h3>Hy3 / Hunyuan-3</h3>
-        <p>Dual-Spark NVFP4 serving with MTP, FP8 KV and structured tool calling. The campaign includes throughput, memory, cold-start and an accuracy slice instead of treating successful loading as proof that the quant is good.</p>
+        <p>Multi-node NVFP4 serving with MTP, FP8 KV and structured tool calling. The campaign includes throughput, memory, cold-start and an accuracy slice instead of treating successful loading as proof that the quant is good.</p>
         <div class="receipt">
-          <span><b>Hardware</b> 2× DGX Spark</span>
+          <span><b>Hardware</b> DGX Spark, multi-node</span>
           <span><b>Runtime</b> vLLM</span>
           <span><b>Format</b> NVFP4 W4A16</span>
           <span><b>Measured</b> 13.1 single · 36.9 six-way tok/s</span>
@@ -132,11 +136,11 @@
       </article>
 
       <article class="model-card" id="deepseek-v4">
-        <div class="model-top"><span class="badge">Production-lane study</span><span class="model-size">DeepSeek V4 Flash</span></div>
+        <div class="model-top"><span class="badge">Production-lane study</span><span class="model-size">10-hour soak</span></div>
         <h3>DeepSeek V4-Flash</h3>
-        <p>A two-Spark production lane used to study speculative acceptance, long-context behaviour, cache effects, templates and reasoning round-trips. The public page explicitly separates the community-abliterated checkpoint from stock DeepSeek and records where the advertised window stops being useful.</p>
+        <p>A multi-node production lane used to study speculative acceptance, long-context behaviour, cache effects, templates and reasoning round-trips. The public page explicitly separates the community-abliterated checkpoint from stock DeepSeek and records where the advertised window stops being useful.</p>
         <div class="receipt">
-          <span><b>Hardware</b> 2× DGX Spark</span>
+          <span><b>Hardware</b> DGX Spark, multi-node</span>
           <span><b>Runtime</b> vLLM</span>
           <span><b>Serving</b> TP2 · MTP · NVFP4 MLA KV</span>
           <span><b>Soak</b> 10.20 h · 2,400/2,400 HTTP 200</span>
@@ -145,7 +149,7 @@
       </article>
 
       <article class="model-card" id="laguna">
-        <div class="model-top"><span class="badge">Full research campaign</span><span class="model-size">Laguna S 2.1</span></div>
+        <div class="model-top"><span class="badge">Full research campaign</span><span class="model-size">12-hour soak</span></div>
         <h3>Laguna S 2.1</h3>
         <p>The deepest single-model research programme in the public repos: tuning sweep, 12-hour soak, reasoning-gate work, quant-floor comparisons, HumanEval+ replication, multi-turn history experiments, prompt-topology tests and cross-model controls.</p>
         <div class="receipt">
@@ -160,9 +164,9 @@
       <article class="model-card" id="nemotron-super">
         <div class="model-top"><span class="badge">Long-duration campaign</span><span class="model-size">120B A12B</span></div>
         <h3>NVIDIA Nemotron 3 Super</h3>
-        <p>A 13-hour single-Spark soak used to test stability, thinking-on/off behaviour, speculative counters and memory/acceptance claims over time. The public evidence keeps the limitations beside the result instead of turning the run into a general benchmark.</p>
+        <p>A 13-hour soak used to test stability, thinking-on/off behaviour, speculative counters and memory/acceptance claims over time. The public evidence keeps the limitations beside the result instead of turning the run into a general benchmark.</p>
         <div class="receipt">
-          <span><b>Hardware</b> 1× DGX Spark</span>
+          <span><b>Hardware</b> DGX Spark</span>
           <span><b>Runtime</b> vLLM 0.20.0</span>
           <span><b>Format</b> NVFP4</span>
           <span><b>Soak</b> 13.009 h · 2,045/2,045 HTTP 200</span>
@@ -177,8 +181,8 @@
     <p class="sub">Narrower tests that answer one question at a time.</p>
 
     <div class="compact-grid">
-      <article class="compact-card"><span class="badge quiet">Engine study</span><h3>Qwen3.8-27B</h3><p>Engines and quants compared on one RTX 5090 and three Sparks, including the setups that failed the correctness check.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number">study</a></p></article>
-      <article class="compact-card"><span class="badge quiet">Vision test</span><h3>MiniCPM-V 4.7 35B-A3B</h3><p>Three ways to fit it on one RTX 5090, with the same vision, speed and long-context tests on each.</p><p class="proof"><a href="https://github.com/Blackwellboy/minicpm-v47-35b-rtx5090">results</a></p></article>
+      <article class="compact-card"><span class="badge quiet">Engine study</span><h3>Qwen3.8-27B</h3><p>Engines and quants compared on RTX 5090 and DGX Spark, including the setups that failed the correctness check.</p><p class="proof"><a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number">study</a></p></article>
+      <article class="compact-card"><span class="badge quiet">Vision test</span><h3>MiniCPM-V 4.7 35B-A3B</h3><p>Three ways to fit it on an RTX 5090, with the same vision, speed and long-context tests on each.</p><p class="proof"><a href="https://github.com/Blackwellboy/minicpm-v47-35b-rtx5090">results</a></p></article>
       <article class="compact-card"><span class="badge quiet">Control + campaign</span><h3>Qwen 3.6 35B-A3B</h3><p>NVFP4 and bf16 lanes used for head-to-head quality, reasoning-gate controls, ceiling behaviour, MoE routing and harness checks.</p><p class="proof"><a href="https://github.com/Blackwellboy/laguna-s21-lab/tree/main/head-to-head">head-to-head</a> · <a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/models/README.md">model map</a></p></article>
       <article class="compact-card"><span class="badge quiet">Targeted test</span><h3>Qwen 3.6 27B</h3><p>llama.cpp and NVFP4/dequant work around generation defaults, thinking controls, budget floors and quantisation fidelity.</p><p class="proof"><a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/models/README.md">evidence map</a></p></article>
       <article class="compact-card"><span class="badge quiet">Targeted test</span><h3>Qwen 3.5 9B</h3><p>GGUF / llama.cpp checks for generation-config defaults and model-family output-budget assumptions.</p><p class="proof"><a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/models/README.md">evidence map</a></p></article>
@@ -215,6 +219,7 @@
       <a href="models.html">Models</a>
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
+      <a href="support.html">Support</a>
       <a href="hardware.html">Hardware testing</a>
       <a href="corrections.html">Corrections</a>
     </nav>

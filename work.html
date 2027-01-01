@@ -38,12 +38,16 @@
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
     </div>
-    <a href="index.html#contact" class="cta">Contact</a>
+    <div class="nav-act">
+      <a href="support.html" class="cta give">Support</a>
+      <a href="index.html#contact" class="cta">Contact</a>
+    </div>
   </div>
 </nav>
 
 <main id="main">
-  <header class="page-head">
+  <header class="page-head art">
+    <img src="heads/work.webp" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
     <h1>Work and results</h1>
     <p class="lede">Deployments, benchmark results and research, each with the conditions it was measured under.</p>
   </header>
@@ -72,14 +76,11 @@
   <section id="standings">
     <h2>Benchmark standings</h2>
     <p class="sub">DeepSeek-V4.1-Flash on <a href="https://enntity.github.io/sparkmodelbench/">SparkModelBench</a>, an independent board that scores speed, quality and long context out of 100. Updated from the board on 1 January 2027.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Build</th><th>Hardware</th><th>Place</th><th>Score</th></tr></thead>
-      <tbody>
-        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans11-be">Ocean's 11</a></td><td>1× DGX Spark</td><td class="n">1st of 3</td><td class="n">60.5</td></tr>
-        <tr><td><a href="#oceans12">Ocean's 12</a></td><td>2× DGX Spark</td><td class="n">3rd of 9</td><td class="n">73.7</td></tr>
-        <tr><td><a href="#oceans14-board">Ocean's 14</a>, unreleased bench build</td><td>4× DGX Spark</td><td class="n">6th of 15</td><td class="n">87.2</td></tr>
-      </tbody>
-    </table></div>
+    <div class="podium">
+      <div><p class="kicker">One-Spark class</p><p class="place">1st of 3</p><h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans11-be">Ocean's 11</a></h3><p>Score <span class="m">60.5</span></p></div>
+      <div><p class="kicker">Two-Spark class</p><p class="place">3rd of 9</p><h3><a href="#oceans12">Ocean's 12</a></h3><p>Score <span class="m">73.7</span></p></div>
+      <div><p class="kicker">Four-Spark class</p><p class="place">6th of 15</p><h3><a href="#oceans14-board">Ocean's 14</a></h3><p>Score <span class="m">87.2</span>, unreleased bench build</p></div>
+    </div>
     <p class="note">The board changes its scoring from time to time, so scores from different dates can't be compared.</p>
   </section>
 
@@ -88,25 +89,28 @@
     <p class="sub">December 2026. The engine used is credited on each card.</p>
     <div class="featured-grid">
       <article class="card featured" id="oceans14-board">
-        <div class="model-top"><span class="badge">4× DGX Spark</span><span class="model-size">DeepSeek-V4.1-Flash</span></div>
-        <h3><a href="https://github.com/Enntity/sparkmodelbench/pull/160">Ocean's 14 bench build on four Sparks</a></h3>
+        <div class="model-top"><span class="badge">DGX Spark cluster</span><span class="model-size">DeepSeek-V4.1-Flash</span></div>
+        <h3><a href="https://github.com/Enntity/sparkmodelbench/pull/160">Ocean's 14 bench build</a></h3>
         <p>SparkModelBench scores speed, quality tasks, long-context lookups and several users at once. This run led the four-Spark board on 22 December 2026 with <span class="m">94.9</span> of 100. <a href="#standings">Current place</a>.</p>
-        <div class="receipt"><span><b>Writing, one user</b> 138.1 code · 87.8 prose tok/s</span><span><b>Reading a new prompt</b> 15,040 tok/s at 32K</span><span><b>Eight users</b> 315.7 tok/s in total</span><span><b>Quality</b> 10 of 12 tasks · 24 of 24 lookups</span></div>
+        <p class="big"><b>138.1</b> tok/s writing code, 87.8 for prose</p>
+        <div class="receipt"><span><b>Reading a new prompt</b> 15,040 tok/s at 32K</span><span><b>Eight users</b> 315.7 tok/s in total</span><span><b>Quality</b> 10 of 12 tasks · 24 of 24 lookups</span></div>
         <details class="evidence"><summary>Conditions</summary><p class="cond">One full run of a bench build that is not released, so others can't repeat it yet. Built on christopherowen/spark-ds41f 1221 with a fine-tune of the 1214 weights and lossy expert trims while writing, so the board does not mark it Native. An identical repeat run scored lower because of one wrong read in the short-text scoring; the cause is not known yet. The public Ocean's 14 build uses a different engine and has its own, lower, writing speeds.</p></details>
       </article>
 
       <article class="card featured" id="oceans14-public">
-        <div class="model-top"><span class="badge">4× DGX Spark</span><span class="model-size">Public build</span></div>
+        <div class="model-top"><span class="badge">DGX Spark cluster</span><span class="model-size">Public build</span></div>
         <h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">Ocean's 14: reliable recall in long chats</a></h3>
         <p>On Robert Aldridge's ALDRISE engine I found that long prompts could lose a detail, because a late layer reused the wrong list. With the fix, a hidden code was found in <span class="m">200 of 200</span> tries on the same 20 long texts, up from 172.</p>
-        <div class="receipt"><span><b>Writing, one user</b> 113.5 code · 70.1 prose tok/s</span><span><b>Eight users</b> 274.5 code tok/s in total</span><span><b>Texts tested</b> 130K to 260K tokens</span><span><b>Install</b> one line, from source</span></div>
+        <p class="big"><b>113.5</b> tok/s writing code, 70.1 for prose</p>
+        <div class="receipt"><span><b>Eight users</b> 274.5 code tok/s in total</span><span><b>Texts tested</b> 130K to 260K tokens</span><span><b>Install</b> one line, from source</span></div>
       </article>
 
       <article class="card featured" id="oceans12">
-        <div class="model-top"><span class="badge">2× DGX Spark</span><span class="model-size">DeepSeek-V4.1-Flash</span></div>
-        <h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12: two Sparks, one cable, 1M context</a></h3>
-        <p>Built on Eric's janght-cuda. By default it is about level with TensorFold for one user on the same two Sparks, and an optional lossy speed mode writes faster. Its board entry was measured with speed mode on. <a href="#standings">Current place</a>.</p>
-        <div class="receipt"><span><b>Writing, one user</b> 112.9 code · 58.7 prose tok/s</span><span><b>Eight users</b> 174.7 code tok/s in total</span><span><b>Reading a 131K prompt</b> 4,204 tok/s</span><span><b>Setting</b> defaults, thinking off, temperature 1</span></div>
+        <div class="model-top"><span class="badge">DGX Spark, multi-node</span><span class="model-size">DeepSeek-V4.1-Flash</span></div>
+        <h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12: one cable, 1M context</a></h3>
+        <p>Built on Eric's janght-cuda. By default it is about level with TensorFold for one user on the same hardware, and an optional lossy speed mode writes faster. Its board entry was measured with speed mode on. <a href="#standings">Current place</a>.</p>
+        <p class="big"><b>112.9</b> tok/s writing code, 58.7 for prose</p>
+        <div class="receipt"><span><b>Eight users</b> 174.7 code tok/s in total</span><span><b>Reading a 131K prompt</b> 4,204 tok/s</span><span><b>Setting</b> defaults, thinking off, temperature 1</span></div>
         <details class="evidence"><summary>Board conditions</summary><p class="cond">One full scored run of the public files, with speed mode on: while writing, it skips the lightest experts, up to 30% of their weight with thinking off and 15% with thinking on. Context was limited to 270,336 tokens and pictures were off. The weights are dealignai's 3-bit pack of a fine-tune, not the original model. <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be/blob/main/engine/BUILD-INFO.md">Where the engine files come from</a>.</p></details>
       </article>
 
@@ -114,49 +118,55 @@
         <div class="model-top"><span class="badge">RTX 5090</span><span class="model-size">Qwen4-35B-A3B</span></div>
         <h3><a href="https://github.com/Blackwellboy/qwen4-optimus-crime">Optimus Crime: 753 tok/s on one card</a></h3>
         <p>My own NVFP4 pack on satellitedown's qwengine, with 524K tokens of context in 32 GB. One command installs it on Linux or Windows.</p>
-        <div class="receipt"><span><b>Code</b> 753 tok/s</span><span><b>Prose</b> 505 tok/s</span><span><b>Chat</b> 551 tok/s</span><span><b>Setting</b> one user, greedy, thinking off</span></div>
+        <p class="big"><b>753</b> tok/s writing code</p>
+        <div class="receipt"><span><b>Prose</b> 505 tok/s</span><span><b>Chat</b> 551 tok/s</span><span><b>Setting</b> one user, greedy, thinking off</span></div>
       </article>
 
       <article class="card featured" id="qwen4-tp2">
-        <div class="model-top"><span class="badge">2× DGX Spark</span><span class="model-size">Qwen4-35B-A3B</span></div>
-        <h3><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2">Qwen4 on two Sparks: split or separate?</a></h3>
-        <p>I measured both from 1 to 64 users. Splitting one model over two Sparks is as good or better up to about 32 users. From about 64, two separate copies produce more. It runs on vLLM with claidler's recipe and my own weights and drafter.</p>
-        <div class="receipt"><span><b>One user</b> 168–184 tok/s</span><span><b>32 users</b> 901–1,155 tok/s in total</span><span><b>MMLU-Pro</b> 81.5% (200 questions)</span><span><b>Setting</b> greedy, thinking off, fresh prompts</span></div>
+        <div class="model-top"><span class="badge">DGX Spark, multi-node</span><span class="model-size">Qwen4-35B-A3B</span></div>
+        <h3><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2">Qwen4: split the model or run copies?</a></h3>
+        <p>I measured both from 1 to 64 users. Splitting one model over a pair of machines is as good or better up to about 32 users. From about 64, a separate copy on each produces more. It runs on vLLM with claidler's recipe and my own weights and drafter.</p>
+        <p class="big"><b>901–1,155</b> tok/s in total for 32 users</p>
+        <div class="receipt"><span><b>One user</b> 168–184 tok/s</span><span><b>MMLU-Pro</b> 81.5% (200 questions)</span><span><b>Setting</b> greedy, thinking off, fresh prompts</span></div>
       </article>
     </div>
   </section>
 
   <section id="deployments">
     <h2>Earlier deployments</h2>
-    <p class="sub">Earlier large-model deployments on two to four DGX Sparks.</p>
+    <p class="sub">Large models brought up across several DGX Spark machines.</p>
 
     <div class="featured-grid">
       <article class="card featured" id="kimi">
-        <div class="model-top"><span class="badge">3–4× DGX Spark</span><span class="model-size">Kimi K3 Neuron</span></div>
-        <h3><a href="https://github.com/Blackwellboy/kimi-k3-neuron-tp3-dgxspark-recipe">Kimi K3 on three and four Sparks</a></h3>
-        <p>The public bring-up package documents the Neuron IQ1_S GGUF running end to end across three and four Sparks, including local-NVMe loading, NCCL fabric receipts and the TP geometry. The 3-Spark path uses <span class="m">512/512/512</span> FFN-width shards; the recipe also records why raw token-ID speed prompts are not quality tests.</p>
-        <div class="receipt"><span><b>Model</b> ~330 GB GGUF</span><span><b>Engine</b> SparkInfer</span><span><b>TP3</b> 6.21 tok/s best published window</span><span><b>Scope</b> public recipe snapshot</span></div>
+        <div class="model-top"><span class="badge">DGX Spark cluster</span><span class="model-size">Kimi K3 Neuron</span></div>
+        <h3><a href="https://github.com/Blackwellboy/kimi-k3-neuron-tp3-dgxspark-recipe">Kimi K3 across a Spark cluster</a></h3>
+        <p>The public bring-up package documents the Neuron IQ1_S GGUF running end to end across several machines, including local-NVMe loading, NCCL fabric receipts and the TP geometry. The TP3 path uses <span class="m">512/512/512</span> FFN-width shards; the recipe also records why raw token-ID speed prompts are not quality tests.</p>
+        <p class="big"><b>330 GB</b> model file, approximately</p>
+        <div class="receipt"><span><b>Engine</b> SparkInfer</span><span><b>TP3</b> 6.21 tok/s best published window</span><span><b>Scope</b> public recipe snapshot</span></div>
       </article>
 
       <article class="card featured" id="minimax">
-        <div class="model-top"><span class="badge">2× DGX Spark</span><span class="model-size">428B</span></div>
+        <div class="model-top"><span class="badge">DGX Spark, multi-node</span><span class="model-size">428B</span></div>
         <h3><a href="https://github.com/Blackwellboy/MiniMax-M3-2x-DGX-Spark-stock-driver">MiniMax-M3 on the stock driver</a></h3>
         <p>On the b12x path the model loads and reports healthy, then the first request stops the engine, because its attention kernel needs a newer compiler than the stock CUDA 13.0 driver has. The published setup avoids that path and runs on the stock driver.</p>
-        <div class="receipt"><span><b>Standing lane</b> KVarN + EAGLE-3</span><span><b>Code</b> 34.0 tok/s</span><span><b>Structured</b> 41.1 tok/s</span><span><b>Deep run</b> 17.8 tok/s @ 113K</span></div>
+        <p class="big"><b>41.1</b> tok/s on structured output</p>
+        <div class="receipt"><span><b>Standing lane</b> KVarN + EAGLE-3</span><span><b>Code</b> 34.0 tok/s</span><span><b>Deep run</b> 17.8 tok/s @ 113K</span></div>
       </article>
 
       <article class="card featured" id="hy3">
-        <div class="model-top"><span class="badge">2× DGX Spark</span><span class="model-size">295B MoE</span></div>
+        <div class="model-top"><span class="badge">DGX Spark, multi-node</span><span class="model-size">295B MoE</span></div>
         <h3><a href="https://github.com/Blackwellboy/Hy3-295B-NVFP4-MTP-Dual-DGX-Spark">Hy3 with NVFP4 and MTP</a></h3>
-        <p>Dual-Spark Hy3 serving with NVFP4 W4A16, native MTP, FP8 KV cache and structured tool calling. Measured for both speed and accuracy.</p>
-        <div class="receipt"><span><b>Single</b> 13.1 tok/s</span><span><b>6-way</b> 36.9 tok/s</span><span><b>GSM8K slice</b> 98.7%</span><span><b>MMLU slice</b> 90/100</span></div>
+        <p>Multi-node Hy3 serving with NVFP4 W4A16, native MTP, FP8 KV cache and structured tool calling. Measured for both speed and accuracy.</p>
+        <p class="big"><b>98.7%</b> on a GSM8K slice</p>
+        <div class="receipt"><span><b>Single</b> 13.1 tok/s</span><span><b>6-way</b> 36.9 tok/s</span><span><b>MMLU slice</b> 90/100</span></div>
       </article>
 
       <article class="card featured" id="deepseek">
-        <div class="model-top"><span class="badge">2× DGX Spark</span><span class="model-size">DeepSeek V4-Flash</span></div>
+        <div class="model-top"><span class="badge">DGX Spark, multi-node</span><span class="model-size">DeepSeek V4-Flash</span></div>
         <h3><a href="https://github.com/Blackwellboy/model-serving-minefield/blob/main/models/deepseek-v4-flash.md">DeepSeek V4-Flash under production load</a></h3>
-        <p>A study of a live two-Spark deployment: MTP acceptance by task family, reasoning-field behaviour, cache effects and long-context retrieval. The server advertises a 1M window, but the checkpoint is trained to 65,536 and cold retrieval becomes unreliable rather than failing cleanly.</p>
-        <div class="receipt"><span><b>Serve</b> 1,048,576 max-model-len</span><span><b>Trained</b> 65,536</span><span><b>Soak</b> 10.20 h</span><span><b>Requests</b> 2,400/2,400 HTTP 200</span></div>
+        <p>A study of a live multi-node deployment: MTP acceptance by task family, reasoning-field behaviour, cache effects and long-context retrieval. The server advertises a 1M window, but the checkpoint is trained to 65,536 and cold retrieval becomes unreliable rather than failing cleanly.</p>
+        <p class="big"><b>2,400</b> of 2,400 requests answered</p>
+        <div class="receipt"><span><b>Serve</b> 1,048,576 max-model-len</span><span><b>Trained</b> 65,536</span><span><b>Soak</b> 10.20 h</span></div>
       </article>
     </div>
     <p class="note">More model history lives on the <a href="models.html">Models</a> page. Each entry says how deeply the model was tested.</p>
@@ -184,7 +194,7 @@
         <p class="kicker">Reasoning behaviour</p>
         <h3><a href="https://github.com/Blackwellboy/laguna-s21-lab/tree/main/gate-study">Thinking-gate study</a></h3>
         <p>Thinking was not controlled by a flag or prompt length alone. A dense ten-rule persona block fired <span class="m">3/40</span>, while a much longer full agent prompt fired <span class="m">24/40</span>. Summarization fired <span class="m">0/105</span>; the same grid on Qwen 3.6 35B-A3B fired <span class="m">400/400</span>. The gate depends on both the prompt and the task.</p>
-        <details class="evidence"><summary>Conditions &amp; reproducibility</summary><p class="cond">400 grid turns, 10 conditions by 4 task types, n=10 per cell, 450 turns logged including parser and criteria phases, 0 HTTP errors, single-turn. Laguna S 2.1 NVFP4 rev 0761412 under vLLM 0.25.1 on one DGX Spark GB10. These are within-run cells on this build and do not generalise across quants or runtimes.</p></details>
+        <details class="evidence"><summary>Conditions &amp; reproducibility</summary><p class="cond">400 grid turns, 10 conditions by 4 task types, n=10 per cell, 450 turns logged including parser and criteria phases, 0 HTTP errors, single-turn. Laguna S 2.1 NVFP4 rev 0761412 under vLLM 0.25.1 on DGX Spark GB10. These are within-run cells on this build and do not generalise across quants or runtimes.</p></details>
       </div>
 
       <div class="card" id="humaneval">
@@ -228,9 +238,9 @@
     <h2>Reproduce the work</h2>
     <p class="sub">Recipes, scripts and raw data on GitHub.</p>
     <div class="repo-strip">
-      <a href="https://github.com/Blackwellboy/kimi-k3-neuron-tp3-dgxspark-recipe"><b>Kimi K3</b><span>SparkInfer · 3/4 Sparks · GGUF TP</span></a>
-      <a href="https://github.com/Blackwellboy/Hy3-295B-NVFP4-MTP-Dual-DGX-Spark"><b>Hy3-295B</b><span>vLLM · 2 Sparks · NVFP4 + MTP</span></a>
-      <a href="https://github.com/Blackwellboy/MiniMax-M3-2x-DGX-Spark-stock-driver"><b>MiniMax-M3</b><span>2 Sparks · stock driver · KVarN + EAGLE-3</span></a>
+      <a href="https://github.com/Blackwellboy/kimi-k3-neuron-tp3-dgxspark-recipe"><b>Kimi K3</b><span>SparkInfer · multi-node GGUF</span></a>
+      <a href="https://github.com/Blackwellboy/Hy3-295B-NVFP4-MTP-Dual-DGX-Spark"><b>Hy3-295B</b><span>vLLM · multi-node · NVFP4 + MTP</span></a>
+      <a href="https://github.com/Blackwellboy/MiniMax-M3-2x-DGX-Spark-stock-driver"><b>MiniMax-M3</b><span>Stock driver · KVarN + EAGLE-3</span></a>
       <a href="https://github.com/Blackwellboy/laguna-s21-lab"><b>Laguna lab</b><span>studies · harnesses · raw evidence</span></a>
     </div>
   </section>
@@ -248,6 +258,7 @@
       <a href="models.html">Models</a>
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
+      <a href="support.html">Support</a>
       <a href="hardware.html">Hardware testing</a>
       <a href="corrections.html">Corrections</a>
     </nav>
