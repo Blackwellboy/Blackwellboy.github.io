@@ -31,7 +31,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Primary">
   <div class="nav-in">
-    <a href="index.html" class="brand">Blackwellboy</a>
+    <a href="index.html" class="brand" aria-label="Blackwellboy, home"><img class="brand-mark" src="logo.svg" alt="" width="42" height="40"><img class="brand-word" src="wordmark.webp" alt="" width="1021" height="84"></a>
     <div class="nav-links">
       <a href="work.html">Work</a>
       <a href="engines.html">Engines</a>
@@ -46,6 +46,8 @@
   </div>
 </nav>
 
+<img class="plate" src="blackwellboy-1400.jpg" srcset="blackwellboy-600.jpg 600w, blackwellboy-900.jpg 900w, blackwellboy-1400.jpg 1400w, blackwellboy.jpg 1774w" sizes="(min-width: 64em) 62rem, 100vw" alt="Blackwellboy logo beside a portrait" width="1774" height="887" fetchpriority="high" decoding="async">
+
 <main id="main">
 
   <div class="hero">
@@ -55,12 +57,11 @@
       <p class="lede">GPU kernels, quantization, speculative decoding and multi-node serving, from a single graphics card to a cluster. I have hands-on data-centre experience with B200 and B300 systems and NVL72 racks.</p>
       <p class="actions"><a class="btn" href="work.html">View my work</a> <a class="btn quiet" href="#contact">Get in touch</a></p>
     </div>
-    <img class="portrait" src="portrait.jpg" alt="Portrait of Blackwellboy" width="580" height="887" fetchpriority="high" decoding="async">
   </div>
 
   <div class="stats">
-    <div class="stat"><b>674</b><span>merged pull requests in open-source AI projects</span></div>
-    <div class="stat"><b>646</b><span>of them in BloodEngine, janght-cuda and jangq</span></div>
+    <div class="stat"><b>679</b><span>merged pull requests in open-source AI projects</span></div>
+    <div class="stat"><b>651</b><span>of them in BloodEngine, janght-cuda and jangq</span></div>
     <div class="stat"><b>189</b><span>serving faults documented in Model Serving Minefield</span></div>
   </div>
   <p class="counted-at">Pull requests counted by <a href="https://github.com/search?q=author%3ABlackwellboy+is%3Apr+is%3Amerged+-user%3ABlackwellboy&amp;type=pullrequests">GitHub search</a> on 1 January 2027, leaving out my own repositories.</p>
@@ -76,7 +77,7 @@
       <dl class="facts">
         <div><dt>Role</dt><dd>Co-founder and co-author</dd></div>
         <div><dt>Hardware</dt><dd>Apple M1 to M5, DGX Spark, GB300, B300, RTX PRO 6000</dd></div>
-        <div><dt>Merged</dt><dd>58 of my pull requests</dd></div>
+        <div><dt>Merged</dt><dd>63 of my pull requests</dd></div>
         <div><dt>Status</dt><dd>In active development</dd></div>
         <div><dt>Licence</dt><dd>MIT with required attribution</dd></div>
       </dl>
@@ -122,7 +123,7 @@
         <p><span class="m">189</span> faults that make a healthy model look broken or a poor benchmark look good, each with a check and a fix. 19 outside contributors are credited, and the endpoint checker runs 70 checks.</p>
       </div>
     </div>
-    <p class="note">Test methods differ between builds, so these speeds should not be compared with each other. Each repository gives its full settings. Several builds use community fine-tunes with fewer refusals. <a href="work.html">More results and current benchmark standings</a>.</p>
+    <p class="note">Test methods differ between builds, so these speeds should not be compared with each other. Each repository gives its full settings. Several builds use community fine-tunes with fewer refusals. <a href="work.html">More results</a>.</p>
   </section>
 
   <section id="build" class="rig" aria-label="Inside a data-centre GPU">

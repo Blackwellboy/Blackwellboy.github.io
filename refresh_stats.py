@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh stats.json: merged pull request counts and SparkModelBench standings.
+"""Refresh stats.json: merged pull request counts.
 
 build.py reads stats.json, so pages never need a network call and a PR check
 renders the same bytes as the author did. CI runs this on main before rendering.
@@ -26,11 +26,8 @@ REPOS = {
     "TENSORFOLD": ["bertholomus/TensorFold"],
     "EXL": ["vcruz305/vllm-exl3", "vcruz305/DeepSeek-V4.1-Flash-EXL3-DGX-Spark-recipe"],
     "OFFLABEL": ["TheTom/offlabel"],
-    "SMB": ["Enntity/sparkmodelbench"],
     "TERPPILOT": ["OnlyTerp/TerpPilot"],
 }
-BOARD = "https://raw.githubusercontent.com/Enntity/sparkmodelbench/main/site/data/leaderboard.json"
-MODEL = "DeepSeek-V4.1-Flash"
 
 
 def fetch(url, token=None):
@@ -51,21 +48,6 @@ def merged(scope):
     return d["total_count"]
 
 
-def standings(board):
-    """Places among the current runs, as the board itself ranks them."""
-    out = {}
-    for tier in "124":
-        rows = sorted(((r["composite"]["total_exact"], r["composite"]["total"], r["engine_vendor"])
-                       for r in board["runs"]
-                       if r["model_family"] == MODEL and r["hardware_group"].startswith(tier)
-                       and r["is_current_best"] and r["composite"]), reverse=True)
-        mine = [i for i, r in enumerate(rows, 1) if r[2] == USER]
-        if not mine:
-            raise ValueError("no %s-Spark entry on the board" % tier)
-        out["BOARD_%s" % tier] = {"place": mine[0], "of": len(rows), "score": rows[mine[0] - 1][1]}
-    return out
-
-
 def main():
     with open(PATH, encoding="utf-8") as fh:
         old = json.load(fh)
@@ -79,7 +61,7 @@ def main():
         for k, n in prs.items():
             if n < 1 or n < old["prs"].get(k, 0) * 0.95:
                 raise ValueError("%s fell from %s to %s" % (k, old["prs"].get(k), n))
-        new = {"date": today, "prs": prs, "board": standings(fetch(BOARD))}
+        new = {"date": today, "prs": prs}
     except Exception as exc:  # keep the last good, dated numbers
         print("::warning::stats not refreshed: %s" % exc)
         return

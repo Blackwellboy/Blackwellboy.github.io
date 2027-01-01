@@ -265,12 +265,7 @@ TOKENS = {
 }
 
 
-# --- stats.json: merged pull requests and board places (refresh_stats.py) ----
-
-def _ordinal(n):
-    return "%d%s" % (n, "th" if 10 <= n % 100 <= 20
-                     else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
-
+# --- stats.json: merged pull requests (refresh_stats.py) ----
 
 def stats_values():
     s = json.loads(read(os.path.join(HERE, "stats.json")))
@@ -279,10 +274,6 @@ def stats_values():
     for k, n in s["prs"].items():
         out["PR_" + k] = str(n)
     out["PR_JANG_ALL"] = str(sum(s["prs"][k] for k in ("BLOODENGINE", "JANGHT", "JANGQ")))
-    for k, n in zip(("ONE", "TWO", "FOUR"), "124"):
-        b = s["board"]["BOARD_" + n]
-        out["BOARD_%s_PLACE" % k] = "%s of %d" % (_ordinal(b["place"]), b["of"])
-        out["BOARD_%s_SCORE" % k] = "%.1f" % b["score"]
     return out
 
 

@@ -36,7 +36,6 @@
 
   <nav class="section-jump" aria-label="Work sections">
     <a href="#founder">Projects</a>
-    <a href="#standings">Standings</a>
     <a href="#latest">Recent builds</a>
     <a href="#deployments">Deployments</a>
     <a href="#failure-files">Failure analysis</a>
@@ -55,30 +54,10 @@
     <p class="note"><a href="engines.html">What I built in each project</a>, with measured gains.</p>
   </section>
 
-  <section id="standings">
-    <h2>Benchmark standings</h2>
-    <p class="sub">DeepSeek-V4.1-Flash on <a href="https://enntity.github.io/sparkmodelbench/">SparkModelBench</a>, an independent board that scores speed, quality and long context out of 100. Updated from the board on {{STATS_DATE}}.</p>
-    <div class="podium">
-      <div><p class="kicker">One-Spark class</p><p class="place">{{BOARD_ONE_PLACE}}</p><h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans11-be">Ocean's 11</a></h3><p>Score <span class="m">{{BOARD_ONE_SCORE}}</span></p></div>
-      <div><p class="kicker">Two-Spark class</p><p class="place">{{BOARD_TWO_PLACE}}</p><h3><a href="#oceans12">Ocean's 12</a></h3><p>Score <span class="m">{{BOARD_TWO_SCORE}}</span></p></div>
-      <div><p class="kicker">Four-Spark class</p><p class="place">{{BOARD_FOUR_PLACE}}</p><h3><a href="#oceans14-board">Ocean's 14</a></h3><p>Score <span class="m">{{BOARD_FOUR_SCORE}}</span>, unreleased bench build</p></div>
-    </div>
-    <p class="note">The board changes its scoring from time to time, so scores from different dates can't be compared.</p>
-  </section>
-
   <section id="latest">
     <h2>Recent builds</h2>
     <p class="sub">December 2026. The engine used is credited on each card.</p>
     <div class="featured-grid">
-      <article class="card featured" id="oceans14-board">
-        <div class="model-top"><span class="badge">DGX Spark cluster</span><span class="model-size">DeepSeek-V4.1-Flash</span></div>
-        <h3><a href="https://github.com/Enntity/sparkmodelbench/pull/160">Ocean's 14 bench build</a></h3>
-        <p>SparkModelBench scores speed, quality tasks, long-context lookups and several users at once. This run led the four-Spark board on 22 December 2026 with <span class="m">94.9</span> of 100. <a href="#standings">Current place</a>.</p>
-        <p class="big"><b>138.1</b> tok/s writing code, 87.8 for prose</p>
-        <div class="receipt"><span><b>Reading a new prompt</b> 15,040 tok/s at 32K</span><span><b>Eight users</b> 315.7 tok/s in total</span><span><b>Quality</b> 10 of 12 tasks · 24 of 24 lookups</span></div>
-        <details class="evidence"><summary>Conditions</summary><p class="cond">One full run of a bench build that is not released, so others can't repeat it yet. Built on christopherowen/spark-ds41f 1221 with a fine-tune of the 1214 weights and lossy expert trims while writing, so the board does not mark it Native. An identical repeat run scored lower because of one wrong read in the short-text scoring; the cause is not known yet. The public Ocean's 14 build uses a different engine and has its own, lower, writing speeds.</p></details>
-      </article>
-
       <article class="card featured" id="oceans14-public">
         <div class="model-top"><span class="badge">DGX Spark cluster</span><span class="model-size">Public build</span></div>
         <h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">Ocean's 14: reliable recall in long chats</a></h3>
@@ -90,10 +69,9 @@
       <article class="card featured" id="oceans12">
         <div class="model-top"><span class="badge">DGX Spark, multi-node</span><span class="model-size">DeepSeek-V4.1-Flash</span></div>
         <h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12: one cable, 1M context</a></h3>
-        <p>Built on Eric's janght-cuda. By default it is about level with TensorFold for one user on the same hardware, and an optional lossy speed mode writes faster. Its board entry was measured with speed mode on. <a href="#standings">Current place</a>.</p>
+        <p>Built on Eric's janght-cuda. By default it is about level with TensorFold for one user on the same hardware, and an optional lossy speed mode writes faster. <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be/blob/main/engine/BUILD-INFO.md">Where the engine files come from</a>.</p>
         <p class="big"><b>112.9</b> tok/s writing code, 58.7 for prose</p>
         <div class="receipt"><span><b>Eight users</b> 174.7 code tok/s in total</span><span><b>Reading a 131K prompt</b> 4,204 tok/s</span><span><b>Setting</b> defaults, thinking off, temperature 1</span></div>
-        <details class="evidence"><summary>Board conditions</summary><p class="cond">One full scored run of the public files, with speed mode on: while writing, it skips the lightest experts, up to 30% of their weight with thinking off and 15% with thinking on. Context was limited to 270,336 tokens and pictures were off. The weights are dealignai's 3-bit pack of a fine-tune, not the original model. <a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be/blob/main/engine/BUILD-INFO.md">Where the engine files come from</a>.</p></details>
       </article>
 
       <article class="card featured" id="optimus-crime">
