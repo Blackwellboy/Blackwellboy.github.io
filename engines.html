@@ -30,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Primary">
   <div class="nav-in">
-    <a href="index.html" class="brand">Blackwellboy</a>
+    <a href="index.html" class="brand" aria-label="Blackwellboy, home"><img class="brand-mark" src="logo.svg" alt="" width="42" height="40"><img class="brand-word" src="wordmark.webp" alt="" width="1021" height="84"></a>
     <div class="nav-links">
       <a href="work.html">Work</a>
       <a href="engines.html" aria-current="page">Engines</a>
@@ -49,11 +49,11 @@
   <header class="page-head art">
     <img src="heads/engines.webp" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
     <h1>Inference engine development</h1>
-    <p class="lede">I design, build and measure the software between the model and the GPU. As of 1 January 2027, 674 of my pull requests are merged in open-source projects outside my own account.</p>
+    <p class="lede">I design, build and measure the software between the model and the GPU. As of 1 January 2027, 679 of my pull requests are merged in open-source projects outside my own account.</p>
   </header>
 
   <div class="stats">
-    <div class="stat"><b>58</b><span>merged pull requests in BloodEngine</span></div>
+    <div class="stat"><b>63</b><span>merged pull requests in BloodEngine</span></div>
     <div class="stat"><b>483</b><span>merged in janght-cuda</span></div>
     <div class="stat"><b>105</b><span>merged in jangq</span></div>
   </div>
@@ -70,7 +70,7 @@
 
   <section id="bloodengine">
     <h2>BloodEngine</h2>
-    <p>I am co-founder of <a href="https://github.com/jjang-ai/bloodengine">BloodEngine</a> with Jinho "Eric" Jang. It is a native inference engine written in the Blood language, with separate GPU engines for Apple Silicon, DGX Spark and NVIDIA Blackwell. It is in active development. 58 of my pull requests are merged so far, most of them in the DGX Spark engine.</p>
+    <p>I am co-founder of <a href="https://github.com/jjang-ai/bloodengine">BloodEngine</a> with Jinho "Eric" Jang. It is a native inference engine written in the Blood language, with separate GPU engines for Apple Silicon, DGX Spark and NVIDIA Blackwell. It is in active development. 63 of my pull requests are merged so far, most of them in the DGX Spark engine.</p>
     <div class="cards" style="margin-top:var(--s6)">
       <div class="card"><h3>Correct results across machines</h3><p>Each machine now reads its own slice of split 4-bit weights. In the three files tested, the first token went from wrong every time to right every time. <a href="https://github.com/jjang-ai/bloodengine/pull/3">PR 3</a></p></div>
       <div class="card"><h3>Faster saved prompts</h3><div class="bars"><div class="was"><span>Before</span><i style="--w:100.0%"></i><b>632 ms</b></div><div class="now"><span>After</span><i style="--w:33.5%"></i><b>212 ms</b></div></div><p>Time to save a 16,000-token prompt. Loading it went from <span class="m">554</span> to <span class="m">139 ms</span>, with Muse on DGX Spark. <a href="https://github.com/jjang-ai/bloodengine/pull/58">PR 58</a></p></div>
@@ -104,14 +104,13 @@
     <div class="table-wrap stack"><table>
       <thead><tr><th>Project</th><th>Merged</th><th>What it covers</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://github.com/jjang-ai/bloodengine">BloodEngine</a><br><small>Co-founder</small></td><td class="n">58</td><td>Multi-node correctness, model loading, prompt caching, GPU kernels and tests</td></tr>
+        <tr><td><a href="https://github.com/jjang-ai/bloodengine">BloodEngine</a><br><small>Co-founder</small></td><td class="n">63</td><td>Multi-node correctness, model loading, prompt caching, GPU kernels and tests</td></tr>
         <tr><td><a href="https://github.com/jjang-ai/janght-cuda">janght-cuda</a><br><small>CUDA inference engine</small></td><td class="n">483</td><td>Kernels, drafting, RDMA, multi-Spark prompt reading, API servers, and a mock engine so tests run without a GPU</td></tr>
         <tr><td><a href="https://github.com/jjang-ai/jangq">jangq</a><br><small>Quantization toolkit</small></td><td class="n">105</td><td>Calibration, conversion, pruning and the conversion server</td></tr>
         <tr><td><a href="https://github.com/Aldrise/aldrise-qwen4-spark">ALDRISE</a><br><small>Qwen4 on Spark</small></td><td class="n">7</td><td>Prefix cache, OpenAI API behaviour, bursts of many users, startup errors. An eighth change, <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/35">PR 35</a>, was built into the engine with credit</td></tr>
         <tr><td><a href="https://github.com/bertholomus/TensorFold">TensorFold</a><br><small>DeepSeek on several Sparks</small></td><td class="n">7</td><td>Short requests during long prompts, RDMA timeouts, reading tables ahead, a memory leak, tool-call streaming</td></tr>
         <tr><td><a href="https://github.com/vcruz305/vllm-exl3">vllm-exl3</a> and its DeepSeek recipe</td><td class="n">3</td><td>Mixed-precision expert loading, safe loading on shared-memory machines, a multi-node path</td></tr>
         <tr><td><a href="https://github.com/TheTom/offlabel">offlabel</a></td><td class="n">3</td><td>Test probes for thinking models, and a correction to my own soak figures</td></tr>
-        <tr><td><a href="https://github.com/Enntity/sparkmodelbench">SparkModelBench</a></td><td class="n">4</td><td>Benchmark results for my builds</td></tr>
         <tr><td><a href="https://github.com/OnlyTerp/TerpPilot">TerpPilot</a></td><td class="n">4</td><td>Fixes to a voice assistant</td></tr>
       </tbody>
     </table></div>
@@ -148,7 +147,7 @@
         <tr><td><a href="https://github.com/Blackwellboy/qwen4-be-spark">BE one-Spark</a><br><small>Qwen4-35B-A3B</small></td><td>DGX Spark</td><td>Basalt + patches</td><td class="n">170–177</td><td class="n">100–104</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Thinking off. Ocean's 12 was measured at temperature 1. Ocean's 11 figures are from one SparkModelBench run with the GPU clock limited to 2,200 MHz. Swift Getaway and The Italian Job, a release candidate, were limited to 2,000 MHz. Prompts and test tools differ between builds, so the rows should not be compared with each other; each repository gives its full conditions. Several builds use community fine-tunes with fewer refusals; each repository names its weights and their licence.</p>
+    <p class="note">Thinking off. Ocean's 12 was measured at temperature 1. Ocean's 11 figures are from one full test run with the GPU clock limited to 2,200 MHz. Swift Getaway and The Italian Job, a release candidate, were limited to 2,000 MHz. Prompts and test tools differ between builds, so the rows should not be compared with each other; each repository gives its full conditions. Several builds use community fine-tunes with fewer refusals; each repository names its weights and their licence.</p>
   </section>
 
   <section id="design">

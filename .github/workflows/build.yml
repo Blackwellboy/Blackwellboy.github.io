@@ -101,7 +101,7 @@ jobs:
             exit 1
           fi
 
-      # Merged pull request counts and benchmark places. Runs the lookups once a
+      # Merged pull request counts. Runs the lookups once a
       # day at most, and keeps the last dated numbers if a source is down.
       - name: Refresh stats.json
         if: github.event_name != 'pull_request'

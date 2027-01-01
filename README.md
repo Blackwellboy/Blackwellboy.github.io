@@ -13,7 +13,7 @@ The site is deliberately a curated public layer over the GitHub repos rather tha
 - `hardware.html` — for hardware companies: what gets measured, what they get, ground rules, how to start
 - `support.html` — donations (GitHub Sponsors, Buy Me a Coffee), hardware, what support pays for
 - `engines.html` — BloodEngine, the JANG stack, merged work, public builds and credit
-- `work.html` — projects, benchmark standings, strongest deployments, failure files, selected research, reproduction links
+- `work.html` — projects, strongest deployments, failure files, selected research, reproduction links
 - `models.html` — model wall, with evidence-depth labels: deployment, campaign, targeted test, control
 - `tools.html` — diagnosis workflow, Minefield tools, playbooks, deployment references and integrity
 - `about.html` — rack-to-runtime background, test taxonomy, hardware/runtimes, external uptake
@@ -53,7 +53,7 @@ python3 build.py --registry /path/to/model-serving-minefield --all
 python3 build.py --registry /path/to/model-serving-minefield --all --check
 ```
 
-Merged pull request counts (`{{PR_*}}`) and SparkModelBench places (`{{BOARD_*}}`) come from `stats.json`. CI runs `refresh_stats.py` on `main`, which updates that file once a day from GitHub search and the board's public data. If a source is down, the last numbers stay, with their date. Never type these numbers into a template.
+Merged pull request counts (`{{PR_*}}`) come from `stats.json`. CI runs `refresh_stats.py` on `main`, which updates that file once a day from GitHub search. If it is down, the last numbers stay, with their date. Never type these numbers into a template.
 
 On pull requests, CI checks that every generated page matches a fresh render. On `main`, the workflow renders all pages and commits only when the rendered bytes change. Edit templates, not generated files.
 
@@ -84,6 +84,10 @@ Internal asset/page links are relative so branch previews continue to work. Open
 
 ## Hardware wording
 
-Never say how much hardware Blackwellboy has. Name the platforms only (DGX Spark, RTX 5090, RTX 3090, Apple Silicon with MLX, B200/B300, NVL72 experience). A count is fine only as what a public build needs (the `Needs` column on Engines) or as a benchmark board's class name.
+Never say how much hardware Blackwellboy has. Name the platforms only (DGX Spark, RTX 5090, RTX 3090, Apple Silicon with MLX, B200/B300, NVL72 experience). A count is fine only as what a public build needs (the `Needs` column on Engines).
+
+No benchmark-board ranks or scores anywhere on the site.
 
 `heads/*.webp` are page-header pictures, taken from the home page's GPU frames in `rig/l/`.
+
+`logo.svg` is the BB mark redrawn from `blackwellboy.jpg`; `wordmark.webp` is the lettering cut from the same picture.

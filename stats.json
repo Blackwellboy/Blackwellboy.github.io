@@ -1,32 +1,14 @@
 {
   "date": "2027-01-01",
   "prs": {
-    "BLOODENGINE": 58,
+    "BLOODENGINE": 63,
     "JANGHT": 483,
     "JANGQ": 105,
     "ALDRISE": 7,
     "TENSORFOLD": 7,
     "EXL": 3,
     "OFFLABEL": 3,
-    "SMB": 4,
     "TERPPILOT": 4,
-    "TOTAL": 674
-  },
-  "board": {
-    "BOARD_1": {
-      "place": 1,
-      "of": 3,
-      "score": 60.5
-    },
-    "BOARD_2": {
-      "place": 3,
-      "of": 9,
-      "score": 73.7
-    },
-    "BOARD_4": {
-      "place": 6,
-      "of": 15,
-      "score": 87.2
-    }
+    "TOTAL": 679
   }
 }
