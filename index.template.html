@@ -84,17 +84,17 @@
     <h2>Selected builds</h2>
     <div class="cards">
       <div class="card">
-        <p class="kicker">One DGX Spark</p>
+        <p class="kicker">For DGX Spark</p>
         <h3><a href="https://github.com/Blackwellboy/Ling-3.3-Uncensored-TP1-Vector-Zero">Ling 3.3 Vector Zero</a></h3>
         <p>A 561-billion-parameter model on one desktop machine, at <span class="m">52.9 tok/s</span> for code and <span class="m">35.3 tok/s</span> for prose. Context is 262K tokens by default and can be set up to 1M. Runs on janght-cuda.</p>
       </div>
       <div class="card">
-        <p class="kicker">Two DGX Sparks</p>
+        <p class="kicker">For a pair of DGX Sparks</p>
         <h3><a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12</a></h3>
         <p>DeepSeek-V4.1-Flash across two machines and one cable, with a 1M-token context and a one-line install. <span class="m">112.9 tok/s</span> writing code for one user, <span class="m">174.7 tok/s</span> in total for eight. Runs on janght-cuda.</p>
       </div>
       <div class="card">
-        <p class="kicker">One RTX 5090</p>
+        <p class="kicker">For RTX 5090</p>
         <h3><a href="https://github.com/Blackwellboy/qwen4-optimus-crime">Optimus Crime</a></h3>
         <p>Qwen4-35B-A3B with a 524K-token context in 32 GB of memory. <span class="m">753 tok/s</span> for code and <span class="m">505 tok/s</span> for prose, one user, greedy. Installs on Linux and Windows. Runs on qwengine.</p>
       </div>
@@ -126,7 +126,7 @@
     <h2>Expertise</h2>
     <div class="skills">
       <div><h3><a href="engines.html#design">Inference engines</a></h3><p>Kernels, scheduling, speculative decoding, prompt caching and the API layer.</p></div>
-      <div><h3><a href="work.html#deployments">Multi-node systems</a></h3><p>Models split over two, three or four machines with RoCE networking.</p></div>
+      <div><h3><a href="work.html#deployments">Multi-node systems</a></h3><p>Large models split over several machines with RoCE networking.</p></div>
       <div><h3><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2#quality">Quantization</a></h3><p>Mixed-precision packs and matched drafters, with quality checked next to speed.</p></div>
       <div><h3><a href="https://github.com/Blackwellboy/qwen38-27b-is-not-one-number">Benchmarking</a></h3><p>Matched settings, fresh prompts, one to 128 users, and raw data where it can be shared.</p></div>
       <div><h3><a href="https://github.com/Blackwellboy/model-serving-minefield-evidence">Reliability</a></h3><p>Long runs that look for slowdowns, memory growth and wrong answers.</p></div>
@@ -135,9 +135,19 @@
   </section>
 
   <section id="partners">
-    <h2>Hardware testing</h2>
-    <p>I test GPUs, AI workstations, networking, storage and cooling on large models, and publish the results with their settings. Manufacturers see the findings before they go up.</p>
-    <p class="actions"><a class="btn quiet" href="hardware.html">How testing works</a></p>
+    <h2>Support and hardware</h2>
+    <div class="cards">
+      <div class="card give">
+        <h3>Support the open-source work</h3>
+        <p>Donations pay for hardware time, longer tests and more public builds. My published builds, tools and results are free to use.</p>
+        <p class="actions"><a class="btn" href="support.html">Support my work</a></p>
+      </div>
+      <div class="card give">
+        <h3>Send hardware for testing</h3>
+        <p>I test GPUs, AI workstations, networking, storage and cooling on large models, and publish the results with their settings.</p>
+        <p class="actions"><a class="btn quiet" href="hardware.html">How testing works</a></p>
+      </div>
+    </div>
   </section>
 
   <section id="contact">

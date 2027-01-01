@@ -11,6 +11,7 @@ The site is deliberately a curated public layer over the GitHub repos rather tha
 
 - `index.html` — Home: role, BloodEngine, open-source work, selected builds, expertise, contact
 - `hardware.html` — for hardware companies: what gets measured, what they get, ground rules, how to start
+- `support.html` — donations (GitHub Sponsors, Buy Me a Coffee), hardware, what support pays for
 - `engines.html` — BloodEngine, the JANG stack, merged work, public builds and credit
 - `work.html` — projects, benchmark standings, strongest deployments, failure files, selected research, reproduction links
 - `models.html` — model wall, with evidence-depth labels: deployment, campaign, targeted test, control
@@ -80,3 +81,9 @@ To point a custom domain at the site:
 3. set the domain under repository Settings → Pages and enable HTTPS.
 
 Internal asset/page links are relative so branch previews continue to work. Open Graph image URLs are absolute to `https://blackwellboy.github.io/blackwellboy.jpg` and can be changed later if a custom domain becomes canonical.
+
+## Hardware wording
+
+Never say how much hardware Blackwellboy has. Name the platforms only (DGX Spark, RTX 5090, RTX 3090, Apple Silicon with MLX, B200/B300, NVL72 experience). A count is fine only as what a public build needs (the `Needs` column on Engines) or as a benchmark board's class name.
+
+`heads/*.webp` are page-header pictures, taken from the home page's GPU frames in `rig/l/`.

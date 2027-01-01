@@ -28,10 +28,17 @@
 {{NAV}}
 
 <main id="main">
-  <header class="page-head">
+  <header class="page-head art">
+    <img src="heads/engines.webp" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
     <h1>Inference engine development</h1>
     <p class="lede">I design, build and measure the software between the model and the GPU. As of {{STATS_DATE}}, {{PR_TOTAL}} of my pull requests are merged in open-source projects outside my own account.</p>
   </header>
+
+  <div class="stats">
+    <div class="stat"><b>{{PR_BLOODENGINE}}</b><span>merged pull requests in BloodEngine</span></div>
+    <div class="stat"><b>{{PR_JANGHT}}</b><span>merged in janght-cuda</span></div>
+    <div class="stat"><b>{{PR_JANGQ}}</b><span>merged in jangq</span></div>
+  </div>
 
   <nav class="section-jump" aria-label="Engine sections">
     <a href="#bloodengine">BloodEngine</a>
@@ -47,8 +54,8 @@
     <h2>BloodEngine</h2>
     <p>I am co-founder of <a href="https://github.com/jjang-ai/bloodengine">BloodEngine</a> with Jinho "Eric" Jang. It is a native inference engine written in the Blood language, with separate GPU engines for Apple Silicon, DGX Spark and NVIDIA Blackwell. It is in active development. {{PR_BLOODENGINE}} of my pull requests are merged so far, most of them in the DGX Spark engine.</p>
     <div class="cards" style="margin-top:var(--s6)">
-      <div class="card"><h3>Correct results on two Sparks</h3><p>Each machine now reads its own slice of split 4-bit weights. In the three files tested, the first token went from wrong every time to right every time. <a href="https://github.com/jjang-ai/bloodengine/pull/3">PR 3</a></p></div>
-      <div class="card"><h3>Faster saved prompts</h3><p>Saving a 16,000-token prompt went from <span class="m">632</span> to <span class="m">212 ms</span> and loading it from <span class="m">554</span> to <span class="m">139 ms</span>, with Muse on one Spark. <a href="https://github.com/jjang-ai/bloodengine/pull/58">PR 58</a></p></div>
+      <div class="card"><h3>Correct results across machines</h3><p>Each machine now reads its own slice of split 4-bit weights. In the three files tested, the first token went from wrong every time to right every time. <a href="https://github.com/jjang-ai/bloodengine/pull/3">PR 3</a></p></div>
+      <div class="card"><h3>Faster saved prompts</h3><div class="bars"><div class="was"><span>Before</span><i style="--w:100.0%"></i><b>632 ms</b></div><div class="now"><span>After</span><i style="--w:33.5%"></i><b>212 ms</b></div></div><p>Time to save a 16,000-token prompt. Loading it went from <span class="m">554</span> to <span class="m">139 ms</span>, with Muse on DGX Spark. <a href="https://github.com/jjang-ai/bloodengine/pull/58">PR 58</a></p></div>
       <div class="card"><h3>Safe prompt reuse</h3><p>A saved prompt is used only when its model, tokens and checksum match, and two machines agree before they reuse it. <a href="https://github.com/jjang-ai/bloodengine/pull/4">PR 4</a></p></div>
       <div class="card"><h3>Wider model support</h3><p>Loading and accuracy fixes for Llama, Gemma, Granite, Mixtral, Phi-3, OLMo 2, GLM-4 and Qwen4 files. <a href="https://github.com/jjang-ai/bloodengine/pulls?q=is%3Apr+is%3Amerged+author%3ABlackwellboy">All merged work</a></p></div>
     </div>
@@ -62,7 +69,7 @@
         <p class="kicker">{{PR_JANGHT}} merged pull requests</p>
         <h3><a href="https://github.com/jjang-ai/janght-cuda">janght-cuda</a></h3>
         <p>A CUDA engine for very large mixture-of-experts models on DGX Spark and RTX PRO.</p>
-        <p>I work on GPU kernels, drafting for several users, prompt reading split over two and four Sparks, RDMA messages, start-up and recovery, and the servers' tool calls, JSON output and streaming for DeepSeek, Ling 3.3, Hy4.1, Muse and GLM-5.4.</p>
+        <p>I work on GPU kernels, drafting for several users, prompt reading split over several Sparks, RDMA messages, start-up and recovery, and the servers' tool calls, JSON output and streaming for DeepSeek, Ling 3.3, Hy4.1, Muse and GLM-5.4.</p>
       </div>
       <div class="card">
         <p class="kicker">{{PR_JANGQ}} merged pull requests</p>
@@ -79,12 +86,12 @@
     <div class="table-wrap stack"><table>
       <thead><tr><th>Project</th><th>Merged</th><th>What it covers</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://github.com/jjang-ai/bloodengine">BloodEngine</a><br><small>Co-founder</small></td><td class="n">{{PR_BLOODENGINE}}</td><td>Two-Spark correctness, model loading, prompt caching, GPU kernels and tests</td></tr>
+        <tr><td><a href="https://github.com/jjang-ai/bloodengine">BloodEngine</a><br><small>Co-founder</small></td><td class="n">{{PR_BLOODENGINE}}</td><td>Multi-node correctness, model loading, prompt caching, GPU kernels and tests</td></tr>
         <tr><td><a href="https://github.com/jjang-ai/janght-cuda">janght-cuda</a><br><small>CUDA inference engine</small></td><td class="n">{{PR_JANGHT}}</td><td>Kernels, drafting, RDMA, multi-Spark prompt reading, API servers, and a mock engine so tests run without a GPU</td></tr>
         <tr><td><a href="https://github.com/jjang-ai/jangq">jangq</a><br><small>Quantization toolkit</small></td><td class="n">{{PR_JANGQ}}</td><td>Calibration, conversion, pruning and the conversion server</td></tr>
         <tr><td><a href="https://github.com/Aldrise/aldrise-qwen4-spark">ALDRISE</a><br><small>Qwen4 on Spark</small></td><td class="n">{{PR_ALDRISE}}</td><td>Prefix cache, OpenAI API behaviour, bursts of many users, startup errors. An eighth change, <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/35">PR 35</a>, was built into the engine with credit</td></tr>
         <tr><td><a href="https://github.com/bertholomus/TensorFold">TensorFold</a><br><small>DeepSeek on several Sparks</small></td><td class="n">{{PR_TENSORFOLD}}</td><td>Short requests during long prompts, RDMA timeouts, reading tables ahead, a memory leak, tool-call streaming</td></tr>
-        <tr><td><a href="https://github.com/vcruz305/vllm-exl3">vllm-exl3</a> and its DeepSeek recipe</td><td class="n">{{PR_EXL}}</td><td>Mixed-precision expert loading, safe loading on shared-memory machines, a four-Spark path</td></tr>
+        <tr><td><a href="https://github.com/vcruz305/vllm-exl3">vllm-exl3</a> and its DeepSeek recipe</td><td class="n">{{PR_EXL}}</td><td>Mixed-precision expert loading, safe loading on shared-memory machines, a multi-node path</td></tr>
         <tr><td><a href="https://github.com/TheTom/offlabel">offlabel</a></td><td class="n">{{PR_OFFLABEL}}</td><td>Test probes for thinking models, and a correction to my own soak figures</td></tr>
         <tr><td><a href="https://github.com/Enntity/sparkmodelbench">SparkModelBench</a></td><td class="n">{{PR_SMB}}</td><td>Benchmark results for my builds</td></tr>
         <tr><td><a href="https://github.com/OnlyTerp/TerpPilot">TerpPilot</a></td><td class="n">{{PR_TERPPILOT}}</td><td>Fixes to a voice assistant</td></tr>
@@ -95,14 +102,14 @@
 
   <section id="kinds">
     <h2>Measured gains</h2>
-    <p class="sub">Examples from merged pull requests, with the numbers each one reported. All were measured on DGX Sparks, one change or one small group at a time.</p>
+    <p class="sub">Examples from merged pull requests, with the numbers each one reported. All were measured on DGX Spark, one change or one small group at a time.</p>
     <div class="cards">
-      <div class="card"><p class="kicker">GPU kernels</p><h3>Faster expert kernel</h3><p>One of the expert kernels in janght-cuda went from <span class="m">204</span> to <span class="m">174 µs</span> a call, with identical answers. <a href="https://github.com/jjang-ai/janght-cuda/pull/3">PR 3</a></p></div>
-      <div class="card"><p class="kicker">Speculative decoding</p><h3>Speculative decoding for several users</h3><p>Two Sparks writing code went from <span class="m">89</span> to <span class="m">135 tok/s</span> in total for 4 users, and <span class="m">113</span> to <span class="m">153</span> for 8. All 256 replies matched the same request sent alone. <a href="https://github.com/jjang-ai/janght-cuda/pull/31">PR 31</a></p></div>
-      <div class="card"><p class="kicker">Multi-node</p><h3>Split prompt reading over two boxes</h3><p>Each Spark reads half the rows and swaps results over RoCE while the other half works. A 32K prompt went from about <span class="m">3,050</span> to <span class="m">3,350 tok/s</span>. <a href="https://github.com/jjang-ai/janght-cuda/pull/20">PR 20</a></p></div>
-      <div class="card"><p class="kicker">Caching</p><h3>Faster follow-up questions on long documents</h3><p>The first word of the answer on a 128K document came after <span class="m">0.15 s</span>, down from <span class="m">9.4 s</span>. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/17">PR 17</a></p></div>
-      <div class="card"><p class="kicker">Reliability</p><h3>Stable under a burst of requests</h3><p>With 64 streams arriving at once, valid answers went from <span class="m">39</span> to <span class="m">128</span> out of 128. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/19">PR 19</a></p></div>
-      <div class="card"><p class="kicker">API behaviour</p><h3>Full OpenAI API behaviour</h3><p>Stop strings and response formats were ignored in chat. The API test suite went from <span class="m">18</span> to <span class="m">25</span> out of 25. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/15">PR 15</a></p></div>
+      <div class="card"><p class="kicker">GPU kernels</p><h3>Faster expert kernel</h3><div class="bars"><div class="was"><span>Before</span><i style="--w:100.0%"></i><b>204 µs</b></div><div class="now"><span>After</span><i style="--w:85.3%"></i><b>174 µs</b></div></div><p>Time per call for one of the expert kernels in janght-cuda, with identical answers. <a href="https://github.com/jjang-ai/janght-cuda/pull/3">PR 3</a></p></div>
+      <div class="card"><p class="kicker">Speculative decoding</p><h3>Speculative decoding for several users</h3><div class="bars"><div class="was"><span>Before</span><i style="--w:65.9%"></i><b>89 tok/s</b></div><div class="now"><span>After</span><i style="--w:100.0%"></i><b>135 tok/s</b></div></div><p>Total speed for 4 users writing code. For 8 users it went from <span class="m">113</span> to <span class="m">153</span>. All 256 replies matched the same request sent alone. <a href="https://github.com/jjang-ai/janght-cuda/pull/31">PR 31</a></p></div>
+      <div class="card"><p class="kicker">Multi-node</p><h3>Prompt reading split over machines</h3><div class="bars"><div class="was"><span>Before</span><i style="--w:91.0%"></i><b>3,050 tok/s</b></div><div class="now"><span>After</span><i style="--w:100.0%"></i><b>3,350 tok/s</b></div></div><p>Approximate reading speed on a 32K prompt. Each machine reads a share of the rows and swaps results over RoCE. <a href="https://github.com/jjang-ai/janght-cuda/pull/20">PR 20</a></p></div>
+      <div class="card"><p class="kicker">Caching</p><h3>Faster follow-up questions on long documents</h3><div class="bars"><div class="was"><span>Before</span><i style="--w:100.0%"></i><b>9.4 s</b></div><div class="now"><span>After</span><i style="--w:1.6%"></i><b>0.15 s</b></div></div><p>Time to the first word of a follow-up answer on a 128K document. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/17">PR 17</a></p></div>
+      <div class="card"><p class="kicker">Reliability</p><h3>Stable under a burst of requests</h3><div class="bars"><div class="was"><span>Before</span><i style="--w:30.5%"></i><b>39 of 128</b></div><div class="now"><span>After</span><i style="--w:100.0%"></i><b>128 of 128</b></div></div><p>Valid answers with 64 streams arriving at once. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/19">PR 19</a></p></div>
+      <div class="card"><p class="kicker">API behaviour</p><h3>Full OpenAI API behaviour</h3><div class="bars"><div class="was"><span>Before</span><i style="--w:72.0%"></i><b>18 of 25</b></div><div class="now"><span>After</span><i style="--w:100.0%"></i><b>25 of 25</b></div></div><p>API tests passed. Stop strings and response formats used to be ignored in chat. <a href="https://github.com/Aldrise/aldrise-qwen4-spark/pull/15">PR 15</a></p></div>
     </div>
   </section>
 
@@ -110,17 +117,17 @@
     <h2>Public builds</h2>
     <p class="sub">Working setups that anyone with the hardware can run. Writing speeds are for one user, in tokens per second.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Build</th><th>Hardware</th><th>Engine</th><th>Code</th><th>Prose</th></tr></thead>
+      <thead><tr><th>Build</th><th>Needs</th><th>Engine</th><th>Code</th><th>Prose</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">Ocean's 14</a><br><small>DeepSeek-V4.1-Flash</small></td><td>4× Spark</td><td>ALDRISE DSV41</td><td class="n">113.5</td><td class="n">70.1</td></tr>
-        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12</a><br><small>DeepSeek-V4.1-Flash</small></td><td>2× Spark</td><td>janght-cuda</td><td class="n">112.9</td><td class="n">58.7</td></tr>
-        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans11-be">Ocean's 11</a><br><small>DeepSeek-V4.1-Flash</small></td><td>1× Spark</td><td>janght-cuda</td><td class="n">69.1</td><td class="n">42.5</td></tr>
-        <tr><td><a href="https://github.com/Blackwellboy/Ling-3.3-Uncensored-TP1-Vector-Zero">Ling 3.3 Vector Zero</a><br><small>Ling-3.3-flash</small></td><td>1× Spark</td><td>janght-cuda</td><td class="n">52.9</td><td class="n">35.3</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans14-be">Ocean's 14</a><br><small>DeepSeek-V4.1-Flash</small></td><td>4 DGX Sparks</td><td>ALDRISE DSV41</td><td class="n">113.5</td><td class="n">70.1</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans12-be">Ocean's 12</a><br><small>DeepSeek-V4.1-Flash</small></td><td>2 DGX Sparks</td><td>janght-cuda</td><td class="n">112.9</td><td class="n">58.7</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/dsv41-1214-oceans11-be">Ocean's 11</a><br><small>DeepSeek-V4.1-Flash</small></td><td>DGX Spark</td><td>janght-cuda</td><td class="n">69.1</td><td class="n">42.5</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/Ling-3.3-Uncensored-TP1-Vector-Zero">Ling 3.3 Vector Zero</a><br><small>Ling-3.3-flash</small></td><td>DGX Spark</td><td>janght-cuda</td><td class="n">52.9</td><td class="n">35.3</td></tr>
         <tr><td><a href="https://github.com/Blackwellboy/qwen4-optimus-crime">Optimus Crime</a><br><small>Qwen4-35B-A3B</small></td><td>RTX 5090</td><td>qwengine</td><td class="n">753</td><td class="n">505</td></tr>
-        <tr><td><a href="https://github.com/Blackwellboy/qwen4-swift-getaway-release">Swift Getaway</a><br><small>Qwen4-35B-A3B</small></td><td>1× Spark</td><td>ALDRISE V8.3.2</td><td class="n">242</td><td class="n">106</td></tr>
-        <tr><td><a href="https://github.com/Blackwellboy/qwen4-the-italian-job-release">The Italian Job</a><br><small>Qwen4-35B-A3B</small></td><td>1× Spark</td><td>ALDRISE V8.1</td><td class="n">281.2</td><td class="n">–</td></tr>
-        <tr><td><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2">BE two-Spark</a><br><small>Qwen4-35B-A3B</small></td><td>2× Spark</td><td>vLLM</td><td class="n">221–229</td><td class="n">125–135</td></tr>
-        <tr><td><a href="https://github.com/Blackwellboy/qwen4-be-spark">BE one-Spark</a><br><small>Qwen4-35B-A3B</small></td><td>1× Spark</td><td>Basalt + patches</td><td class="n">170–177</td><td class="n">100–104</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/qwen4-swift-getaway-release">Swift Getaway</a><br><small>Qwen4-35B-A3B</small></td><td>DGX Spark</td><td>ALDRISE V8.3.2</td><td class="n">242</td><td class="n">106</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/qwen4-the-italian-job-release">The Italian Job</a><br><small>Qwen4-35B-A3B</small></td><td>DGX Spark</td><td>ALDRISE V8.1</td><td class="n">281.2</td><td class="n">–</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/qwen4-be-spark-tp2">BE two-Spark</a><br><small>Qwen4-35B-A3B</small></td><td>2 DGX Sparks</td><td>vLLM</td><td class="n">221–229</td><td class="n">125–135</td></tr>
+        <tr><td><a href="https://github.com/Blackwellboy/qwen4-be-spark">BE one-Spark</a><br><small>Qwen4-35B-A3B</small></td><td>DGX Spark</td><td>Basalt + patches</td><td class="n">170–177</td><td class="n">100–104</td></tr>
       </tbody>
     </table></div>
     <p class="note">Thinking off. Ocean's 12 was measured at temperature 1. Ocean's 11 figures are from one SparkModelBench run with the GPU clock limited to 2,200 MHz. Swift Getaway and The Italian Job, a release candidate, were limited to 2,000 MHz. Prompts and test tools differ between builds, so the rows should not be compared with each other; each repository gives its full conditions. Several builds use community fine-tunes with fewer refusals; each repository names its weights and their licence.</p>
