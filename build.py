@@ -57,6 +57,7 @@ Usage:
 """
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -289,9 +290,16 @@ def nav_html(page):
     return read(os.path.join(HERE, "partials", "nav.html")).replace("{{NAV_LINKS}}", links).rstrip()
 
 
+def head_html():
+    """The css address carries a hash, so browsers never pair new pages with old styles."""
+    css = hashlib.sha256(read(os.path.join(HERE, "site.css")).encode("utf-8")).hexdigest()[:10]
+    return (read(os.path.join(HERE, "partials", "head.html")).rstrip()
+            .replace('href="site.css"', 'href="site.css?v=%s"' % css))
+
+
 def render(reg, template, page):
     template = (template.replace("{{NAV}}", nav_html(page))
-                .replace("{{HEAD}}", read(os.path.join(HERE, "partials", "head.html")).rstrip())
+                .replace("{{HEAD}}", head_html())
                 .replace("{{FOOTER}}", read(os.path.join(HERE, "partials", "footer.html")).rstrip()))
     values, problems = stats_values(), []
     for name, fn in TOKENS.items():
