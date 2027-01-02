@@ -1,7 +1,7 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "prs": {
-    "BLOODENGINE": 63,
+    "BLOODENGINE": 118,
     "JANGHT": 483,
     "JANGQ": 105,
     "ALDRISE": 7,
@@ -9,6 +9,6 @@
     "EXL": 3,
     "OFFLABEL": 3,
     "TERPPILOT": 4,
-    "TOTAL": 679
+    "TOTAL": 734
   }
 }
